@@ -1,4 +1,4 @@
-# Weekly ToC Digest, week of 2026-12-01
+# Weekly ToC Digest, week of 2026-12-08
 
 New papers on suicidality, intensive longitudinal data, and computational methods, scanned automatically each Monday and ranked against the [interests](interests.html) that drive this digest. Scores are a language model's judgement from the title and abstract only, so read them as triage and not as appraisal.
 
@@ -6,232 +6,280 @@ New papers on suicidality, intensive longitudinal data, and computational method
 |---|---:|---:|
 | Suicide & self-harm | 20 | ≥ 0.55 |
 | Intensive longitudinal & sensing | 15 | ≥ 0.60 |
-| ML & dynamical systems methods | 7 | ≥ 0.65 |
-| Adjacent mental health, genetics & neurobiology | 3 | ≥ 0.62 |
+| ML & dynamical systems methods | 15 | ≥ 0.65 |
+| Adjacent mental health, genetics & neurobiology | 2 | ≥ 0.62 |
 
-*45 kept from 280 scored, out of 1051 gathered across 42 journal feeds and 11 PubMed queries in the last 7 days. Spanning 30 sources; 29 of 45 include an abstract.*
+*52 kept from 280 scored, out of 1138 gathered across 42 journal feeds and 11 PubMed queries in the last 7 days. Spanning 38 sources; 42 of 52 include an abstract.*
 
 ---
 
 ## Suicide & self-harm
 
-### [Timing is everything: Modeling the temporal dynamics of suicidal ideation.](https://pubmed.ncbi.nlm.nih.gov/43103545/)
+### [Dynamic time warp analysis of suicidal ideation and depressive symptoms over 12 months.](https://pubmed.ncbi.nlm.nih.gov/43118876/)
 
-*J Affect Disord (PubMed)* · **0.88** · 2026-11-27
+*Acta Psychol (Amst) (PubMed)* · **0.92** · 2026-12-01
 
-`suicidal ideation` `transformer` `time series` `prediction` `treatment`
+`suicidal ideation` `dynamic time warp` `weekly assessment` `intensive longitudinal` `depressive symptoms`
 
-Transformer-based time-series model predicts next-session suicidal ideation across 10 treatment sessions in 2,045 outpatients using dynamic item-level data.
+Uses dynamic time warp analysis on weekly electronic assessments of suicidal ideation and depressive symptoms over 12 months in people with past-year active suicidal ideation.
 
 <details><summary>Abstract snippet</summary>
 
-OBJECTIVE: Suicidal ideation (SI) is a critical clinical concern, yet most predictive approaches rely on static or aggregate measures that overlook its session-to-session dynamics. This study aimed to improve next-session SI prediction by integrating dynamic item-level data and identifying the clinical features that contribute most strongly throughout treatment. METHODS: Data from 2045 outpatients were analyzed across the first 10 sessions. A transformer-based time-series model was trained to…
+BACKGROUND: Real-time monitoring studies have investigated how suicidal ideation fluctuates both between and within days, but weekly patterns have been relatively understudied. Examining these dynamics may reveal early signs of heightened risk. METHODS: Individuals with a past-year history of active suicidal ideation completed weekly electronic assessments of suicidal ideation and other depressive symptoms over twelve months. Dynamic time warp (DTW) analysis was used to explore 1) which…
 
 </details>
 
-### [Identifying youth at risk for suicidal ideation using machine learning: Integrating clinical utility and model interpretability.](https://pubmed.ncbi.nlm.nih.gov/43094886/)
+### [Predicting suicidality from crisis symptoms: A two-part multilevel analysis of ecological momentary assessment data](https://www.sciencedirect.com/science/article/pii/S016503272601654X?dgcid=rss_sd_all)
 
-*Digit Health (PubMed)* · **0.86** · 2026-11-17
+*J Affective Disorders / PubMed / PubMed / PubMed* · **0.90** · 2026-12-02
 
-`machine learning` `suicidal ideation` `adolescents` `calibration` `interpretability`
+`suicidality` `EMA` `multilevel model` `crisis syndrome` `prediction`
 
-Classifies concurrent suicidal ideation in 4,196 Korean adolescents and emerging adults from a nationally representative panel, evaluating ML across discrimination, calibration, clinical utility, and interpretability.
+EMA data used in a two-part multilevel analysis to predict suicidality from Suicide Crisis Syndrome symptoms, emphasizing proximal idiographic processes over distal nomothetic risk factors.
 
 <details><summary>Abstract snippet</summary>
 
-OBJECTIVE: Using youth suicidal ideation classification as a clinically important case, this study aimed to classify concurrent suicidal ideation and examine the value of evaluating machine learning models across discrimination, calibration, clinical utility, and interpretability. METHODS: Data were drawn from Wave 7 (collected August-November 2024) of the Korean Children and Youth Panel Survey 2018, a nationally representative panel of Korean adolescents and emerging adults (N = 4,196). Five…
+INTRODUCTION: Despite a steady increase in suicidality across all age groups and over 50 years of suicide prevention research, our ability to predict which individuals go on to make a suicide attempt has not improved beyond the likelihood of chance. This limited progress in suicide risk prediction may reflect the field's emphasis on distal, nomothetic risk factors over proximal, idiographic processes. The Suicide Crisis Syndrome (SCS), a cluster of affective and cognitive symptoms theorized to…
 
 </details>
 
 ### [Weekly intensive longitudinal assessment as a therapeutic adjunct for adolescent suicide risk: An observational study](https://www.sciencedirect.com/science/article/pii/S0165032726016150?dgcid=rss_sd_all)
 
-*J Affective Disorders* · **0.86**
+*J Affective Disorders* · **0.90**
 
-`adolescent` `suicide risk` `intensive longitudinal` `assessment`
+`intensive longitudinal` `adolescent` `suicide risk` `EMA` `therapeutic adjunct`
 
-Weekly intensive longitudinal assessment is evaluated as a therapeutic adjunct for adolescent suicide risk in an observational study.
+Examines weekly intensive longitudinal assessment as a therapeutic adjunct for adolescent suicide risk in an observational study.
 
-### [Prediction Models for Suicidal Behavior Among Adolescent Students Based on Longitudinal Study Data: A Systematic Review and Meta-Analysis.](https://pubmed.ncbi.nlm.nih.gov/43087402/)
+### [Speech acoustic features in non-suicidal self-injury and suicidal ideation screening status among participants with NSSI: An exploratory machine learning and longitudinal study.](https://pubmed.ncbi.nlm.nih.gov/43144733/)
 
-*Behav Sci (Basel) (PubMed)* · **0.84** · 2026-11-04
+*J Affect Disord (PubMed)* · **0.88** · 2026-12-06
 
-`prediction models` `adolescents` `suicidal behavior` `meta-analysis` `PROBAST`
+`NSSI` `suicidal ideation` `machine learning` `speech acoustics` `longitudinal`
 
-Systematic review and meta-analysis of longitudinal ML models predicting future suicidal behavior in adolescent students, using PROBAST+AI and pooled performance.
+Speech acoustic features extracted with openSMILE in 417 college students with NSSI and 209 healthy controls tested for cross-sectional discrimination, external transportability, and longitudinal associations with suicidal ideation using machine learning.
 
 <details><summary>Abstract snippet</summary>
 
-BACKGROUND: Suicidal behavior is common among adolescents, yet most affected individuals do not receive medical care. Predicting suicidal behavior in school settings may support early prevention. METHODS: We systematically reviewed longitudinal studies of machine-learning models predicting future suicidal behavior in adolescent students. Eight databases were searched through September 2026; risk of bias and applicability were assessed using PROBAST + AI. A bivariate random-effects model jointly…
+BACKGROUND: Non-suicidal self-injury (NSSI) is associated with elevated suicide ideation (SI) risk. Speech-derived acoustic features may provide noninvasive correlates of NSSI and SI. This study examined their cross-sectional discrimination, external transportability, and longitudinal associations. METHODS: Participants included 417 college students with NSSI and 209 healthy controls. Acoustic features were extracted from neutral-, positive-, and negative-emotion speech using openSMILE and the…
 
 </details>
 
-### [Evaluation of a clinician and lived experience peer worker co-led suicide prevention aftercare program: A non-randomized controlled trial of Next Steps](https://www.sciencedirect.com/science/article/pii/S0165032726015892?dgcid=rss_sd_all)
+### [Predicting suicidal behavior in high-risk adolescents and young adults using data fusion of electronic health records and the Kiddie Computerized Adaptive Test Suicide Scale (K-CAT-SS)](https://www.sciencedirect.com/science/article/pii/S0165032726016319?dgcid=rss_sd_all)
 
-*J Affective Disorders* · **0.75**
+*J Affective Disorders* · **0.88**
 
-`suicide prevention` `aftercare` `peer worker` `non-randomized trial`
+`suicide prediction` `adolescent` `EHR` `data fusion` `K-CAT-SS`
 
-Non-randomized controlled trial evaluates a clinician and peer-worker co-led suicide prevention aftercare program, Next Steps.
+Predicts suicidal behavior in high-risk adolescents and young adults by fusing electronic health record data with Kiddie Computerized Adaptive Test Suicide Scale scores.
 
-### [Differential factors associated with adolescent suicide ideation, plans, and attempts in South Korea: a nationwide population-based study](https://www.sciencedirect.com/science/article/pii/S0165178126006359?dgcid=rss_sd_all)
+### [Examining Suicidal Ideation and Non-Suicidal Self-Injury in Daily Life Among Young Adults At-Risk for Suicide.](https://pubmed.ncbi.nlm.nih.gov/43140352/)
 
-*Psychiatry Research* · **0.75**
+*Suicide Life Threat Behav (PubMed)* · **0.87** · 2026-12-01
 
-`adolescent` `suicide ideation` `plans` `attempts` `South Korea`
+`suicidal ideation` `NSSI` `daily life` `young adults` `at-risk`
 
-Nationwide population-based study identifies differential factors associated with suicidal ideation, plans, and attempts among South Korean adolescents.
-
-### [Facets of Suicidal Ideation as Predictors of Suicide Attempts: A Systematic Review and Meta-Analysis.](https://pubmed.ncbi.nlm.nih.gov/43077629/)
-
-*Arch Suicide Res (PubMed)* · **0.70** · 2026-11-24
-
-`suicidal ideation` `prediction` `meta-analysis` `suicide attempt`
-
-Meta-analysis evaluates frequency, duration, and controllability of suicidal ideation as predictors of suicide attempts.
+Daily-life examination of suicidal ideation severity, NSSI engagement, and NSSI motives among at-risk young adults, testing NSSI history and recency as moderators of daily-level associations.
 
 <details><summary>Abstract snippet</summary>
 
-OBJECTIVE: Despite growing efforts to understand suicidal behavior, our ability to predict the transition from suicidal ideation (SI) to suicidal behavior remains limited. Characteristics of SI such as frequency, duration, and controllability are easily assessed in clinical settings yet have received little empirical attention. METHOD: The current article provides a comprehensive qualitative review and meta-analysis evaluating the predictive utility of these three SI characteristics in relation…
+INTRODUCTION: Non-suicidal self-injury (NSSI) is a robust predictor of suicidal thoughts and behaviors, yet the proximal relationship between suicidal ideation (SI), NSSI, and self-reported NSSI motives (functions) among at-risk young adults remains underexplored. This study examined the daily-level relationship between SI severity and NSSI engagement, NSSI history/recency as a moderator, and the association between daily-level SI and NSSI functions. METHODS: Participants were emergency…
 
 </details>
 
-### [Depressive symptoms, suicidal ideation, and suicide attempts from adolescence to adulthood: A variable- and symptom-level longitudinal study](https://www.sciencedirect.com/science/article/pii/S0165178126006542?dgcid=rss_sd_all)
+### [Real-time associations between suicidal ideation and alcohol craving among adults recently hospitalized for a suicide crisis: Ecological momentary assessment study](https://www.sciencedirect.com/science/article/pii/S0165032726016605?dgcid=rss_sd_all)
 
-*Psychiatry Research* · **0.70**
+*J Affective Disorders / PubMed / PubMed* · **0.86** · 2026-12-04
 
-`longitudinal` `suicidal ideation` `suicide attempt` `adolescence` `depression`
+`suicidal ideation` `EMA` `alcohol craving` `suicide crisis` `real-time`
 
-Longitudinal variable- and symptom-level analysis tracks depressive symptoms, suicidal ideation, and suicide attempts from adolescence to adulthood.
-
-### [Temporal distribution of suicide within a day among children and adolescents in Japan, 1995–2023](https://www.sciencedirect.com/science/article/pii/S0165032726015727?dgcid=rss_sd_all)
-
-*J Affective Disorders* · **0.70**
-
-`suicide` `children` `adolescents` `temporal patterns` `epidemiology`
-
-Describes within-day temporal distribution of suicide among children and adolescents in Japan from 1995 to 2023.
-
-### [Youth and Young Adult Suicide by County, Race, and/or Ethnicity in the United States, 2000–2019](https://www.sciencedirect.com/science/article/pii/S1054139X26003885?dgcid=rss_sd_all)
-
-*J Adolescent Health* · **0.70**
-
-`youth` `suicide` `epidemiology` `disparities` `geography`
-
-Maps youth and young adult suicide rates by county and race/ethnicity in the United States from 2000 to 2019.
-
-### [The relative risk of probable comorbid PTSD and MDD on future suicide attempts in service members and veterans: Results from the prospective PRISM study](https://www.sciencedirect.com/science/article/pii/S0165032726015867?dgcid=rss_sd_all)
-
-*J Affective Disorders* · **0.70**
-
-`suicide attempts` `PTSD` `MDD` `prospective` `military`
-
-Prospective PRISM study estimates relative risk of future suicide attempts associated with probable comorbid PTSD and MDD in service members and veterans.
-
-### [Longitudinal associations between PTSD symptoms, suicide exposure, and suicidal ideation among U.S. military personnel](https://www.sciencedirect.com/science/article/pii/S0165032726015922?dgcid=rss_sd_all)
-
-*J Affective Disorders* · **0.70**
-
-`PTSD` `suicide exposure` `suicidal ideation` `military` `longitudinal`
-
-Longitudinal study of U.S. military personnel examines associations between PTSD symptoms, suicide exposure, and suicidal ideation.
-
-### [Three latent subtypes of suicide risk and network characteristics of scale item associations among adolescents with major depressive disorder: a cross-sectional study.](https://pubmed.ncbi.nlm.nih.gov/43086840/)
-
-*BMC Health Serv Res (PubMed)* · **0.66** · 2026-09-03
-
-`adolescent` `suicide risk` `latent profile` `network` `cross-sectional`
-
-Latent profile analysis and regularized partial-correlation networks identify suicide-risk subtypes among 930 treatment-naive adolescents with MDD.
+Ecological momentary assessment with six prompts per day, a median of 2.4 hours apart, for 6 weeks in 37 adults recently hospitalized for a suicide crisis, examining real-time associations between suicidal ideation and alcohol craving.
 
 <details><summary>Abstract snippet</summary>
 
-OBJECTIVE: This study aimed to identify latent suicide risk subtypes among first-episode, treatment-naive adolescents with major depressive disorder (MDD), and to explore the item-level association patterns across subtypes, so as to provide evidence for optimizing stratified suicide risk screening and supporting future longitudinal intervention research. METHODS: Latent profile analysis (LPA) and regularized partial correlation network analysis were adopted to analyze data from 930…
+OBJECTIVE: Alcohol involvement is strongly associated with suicidal thoughts and behaviors, but how alcohol craving and suicidal ideation unfold together in real time among individuals at acute suicide risk remains poorly understood. The present study addressed this gap using ecological momentary assessment (EMA). METHOD: Adults recently hospitalized for a suicide crisis (N = 37; 73% female; 54% White) completed six self-report EMA prompts per day, a median of 2.4 h apart, for 6 weeks, yielding…
 
 </details>
 
-### [Trait impulsivity, nonsuicidal self-injury, and suicide-related indicators in adolescents with first-episode, treatment-naive depression: a cross-sectional mixed graphical model analysis](https://www.sciencedirect.com/science/article/pii/S016503272601579X?dgcid=rss_sd_all)
+### [Feasibility and reactivity of ecological momentary assessment in chronically depressed inpatients with suicidal ideation and healthy controls: A mixed-methods study](https://www.sciencedirect.com/science/article/pii/S0165178126007262?dgcid=rss_sd_all)
 
-*J Affective Disorders* · **0.66**
+*Psychiatry Research / PubMed / PubMed* · **0.80** · 2026-12-02
 
-`NSSI` `adolescent` `impulsivity` `mixed graphical model` `cross-sectional`
+`EMA` `suicidal ideation` `feasibility` `reactivity` `inpatients`
 
-Cross-sectional mixed graphical model examines trait impulsivity, NSSI, and suicide-related indicators in treatment-naive adolescents with depression.
-
-### [Machine learning classification of recorded suicide attempts in the Spanish prison population using non-clinical administrative variables: A cross-sectional study.](https://pubmed.ncbi.nlm.nih.gov/43103177/)
-
-*J Psychiatr Res (PubMed)* · **0.65** · 2026-11-13
-
-`machine learning` `suicide attempt` `prison` `administrative data` `cross-sectional`
-
-Cross-sectional ML models use ten monthly administrative snapshots to distinguish Spanish inmates with and without a recorded suicide attempt.
+Mixed-methods investigation of EMA feasibility and measurement reactivity in adult inpatients with chronic depression and current suicidal ideation compared with healthy controls.
 
 <details><summary>Abstract snippet</summary>
 
-INTRODUCTION: Suicide accounts for approximately 34.8% of deaths in Spanish prisons, yet prevention relies largely on clinical assessments that require scarce specialised staff. Prisons routinely collect non-medical administrative data that remain underused for prevention. This cross-sectional study examined whether machine learning models applied to such data can distinguish inmates with and without a recorded suicide attempt. METHODS: We analysed ten monthly snapshots (May 2024-February 2025)…
+BACKGROUND: Ecological momentary assessment (EMA) enables real-time monitoring of severe psychopathology such as suicidal ideation, but repeated prompts may challenge inpatients with current suicidal ideation who experience reduced drive and concentration. Evidence on feasibility and measurement reactivity in such samples remains limited. METHODS: This mixed-methods study investigated feasibility and measurement reactivity of EMA in adult inpatients with chronic depression and current suicidal…
 
 </details>
 
-### [Psychometric properties of the Suicidal Ideation Attributes Scale (SIDAS) in assessing suicidal ideation in adolescents.](https://pubmed.ncbi.nlm.nih.gov/43099662/)
+### [Longitudinally Testing the Predictions of Four Theoretical Models of Suicidal Behavior in Adults With Suicidal Ideation.](https://pubmed.ncbi.nlm.nih.gov/43127838/)
 
-*Child Adolesc Psychiatry Ment Health (PubMed)* · **0.65** · 2026-08-29
+*Suicide Life Threat Behav (PubMed)* · **0.78** · 2026-12-01
 
-`SIDAS` `suicidal ideation` `adolescents` `psychometrics` `measurement`
+`suicidal ideation` `suicide attempt` `longitudinal` `theory` `prospective`
 
-Examines psychometric properties of the SIDAS in a large community adolescent sample across baseline, 6-week, and 12-month follow-up.
+Two-year prospective longitudinal cohort of 792 Australian adults with baseline suicidal ideation (mean age 37.2 years, 54% with lifetime suicide attempt) comparing four theoretical models of transition from ideation to attempt.
 
 <details><summary>Abstract snippet</summary>
 
-BACKGROUND: The paucity of valid and reliable tools for assessing the severity of suicidal ideation in adolescents is an impediment to youth suicide prevention efforts. This study aimed to examine the psychometric properties of the Suicidal Ideation Attributes Scale (SIDAS), a brief scale of suicidal ideation, in a large community-based sample of adolescents. METHODS: Data for the current study was drawn from the baseline, 6-week, and 12-month follow-up surveys from the Future Proofing study, a…
+INTRODUCTION: Four contemporary theories of suicidal behavior attempt to explain the critical transition from suicidal ideation (SI) to suicide attempt (SA). However, evidence to date for these theories has rarely been prospective or comparative. METHOD: A longitudinal cohort of Australian adults with SI at baseline (n = 792, 73% women, mean age = 37.2 years, 54% with lifetime SA) was followed for 2 years to test theoretical factors prospectively associated with SA, based on the…
 
 </details>
 
-### [Figuring out the crisis contact cycle: accumulating phenomena and investigating LLM functions to identify threats and opportunities to help people who remain in the background of a crisis conversation](https://www.medrxiv.org/content/10.64898/2026.11.24.26368909v1?rss=1)
+### [Brief and remotely delivered psychosocial interventions for people with serious mental health problems and a recent suicidal crisis in the UK (RAPID trial): an adaptive, multi-arm, multi-stage, randomised controlled trial](https://www.sciencedirect.com/science/article/pii/S2215036626003354?dgcid=rss_sd_all)
 
-*medRxiv Psychiatry* · **0.65** · 2026-11-27
+*Lancet Psychiatry / PubMed* · **0.78** · 2026-12-02
 
-`LLM` `crisis` `suicide` `dialogue` `preprint`
+`suicidal crisis` `RCT` `remote intervention` `adaptive trial` `hospital admission`
 
-Maps person-level crisis contact phenomena across prolonged LLM crisis dialogues using scenario circumstances, LLM responses, clinical judgments, and machine analysis.
+Adaptive multi-arm multi-stage RCT evaluating three brief remotely delivered psychosocial interventions to reduce psychiatric hospital admissions after recent suicidal crisis in people with serious mental health problems in the UK.
 
 <details><summary>Abstract snippet</summary>
 
-In a prolonged crisis dialogue with a large language model (LLM), a change of speaker or topic, or a pause, can leave part of the previously reported danger outside the focus of the response. A previous study of 14-turn dialogues described reactions to crisis messages; here, the subject is the subsequent history of specific people. The aim was to build a map of phenomena of person-level crisis contact from scenario circumstances, LLM responses, independent clinical judgments, and machine…
+BACKGROUND: Psychiatric hospital admissions are associated with significant personal and financial costs and often experienced negatively. Despite crisis teams being deployed to reduce such admissions in the UK, more than half of patients receiving crisis care are admitted within a year. We aimed to evaluate the effectiveness of three remote psychosocial interventions in reducing psychiatric hospital admissions. METHODS: RAPID was a single-blind, adaptive, multi-arm, multi-stage, randomised…
 
 </details>
 
-### [Parental Supportive Actions, Perceived Family Support, and Suicide Attempts in Transgender and Nonbinary Young People](https://www.sciencedirect.com/science/article/pii/S1054139X26003472?dgcid=rss_sd_all)
+### [Guilt, depressed mood and suicidal ideation in major depression: between- and within-person evidence from three multicenter cohorts.](https://pubmed.ncbi.nlm.nih.gov/43132351/)
 
-*J Adolescent Health* · **0.65**
+*J Affect Disord (PubMed)* · **0.76** · 2026-12-03
 
-`transgender` `nonbinary` `youth` `family support` `suicide attempts`
+`suicidal ideation` `depression` `within-person` `validation cohorts` `guilt`
 
-Examines parental supportive actions and perceived family support in relation to suicide attempts among transgender and nonbinary young people.
-
-### [Affective function of suicidal ideation: Testing contrast avoidance model in adolescents at risk.](https://pubmed.ncbi.nlm.nih.gov/43085429/)
-
-*J Affect Disord (PubMed)* · **0.65** · 2026-11-25
-
-`suicidal ideation` `adolescents` `affect` `contrast avoidance`
-
-Tests the Contrast Avoidance Model of suicidal ideation in at-risk adolescents, framing SI as a dynamic and recurrent cognition.
+Discovery cohort (n=420) and two validation cohorts (n=449 and n=901) estimating between-person partial correlations of guilt and depressed mood with Hamilton suicidal ideation item, alongside within-person evidence in major depression.
 
 <details><summary>Abstract snippet</summary>
 
-BACKGROUND: Suicidal ideation (SI) is a dynamic and recurrent cognition. Early theories posit that SI momentarily alleviates negative affect and is hence negatively reinforced. However, empirical support is mixed. A recent theory, the Contrast Avoidance Model (CAM), proposes that aversive cognitions can elevate and sustain negative affect, reducing negative emotional contrast experienced in subsequent stressors, and increase the positive emotional contrast for pleasant events. Current study…
+BACKGROUND: Suicide is among the most serious outcomes of depression, suicidal ideation (SI) is common, and some patients conceal it. Which symptoms should prompt clinicians to assess suicide risk is unclear. METHODS: In a discovery cohort (REST-meta-MDD consortium, n = 420) and two validation cohorts (n = 449; n = 901), SI was item 3 of the Hamilton Depression Rating Scale (HAMD-17). Between persons, its partial correlation with each other item was estimated per cohort (false-discovery-rate…
 
 </details>
 
-### [Incidence of personality disorder and its co-occurrence with self-harm in English general practice](https://www.nature.com/articles/s44220-026-00759-6)
+### [Persistent symptom trajectories and risk stratification in an adolescent intensive outpatient program for depressed and suicidal youth](https://www.sciencedirect.com/science/article/pii/S0165178126006773?dgcid=rss_sd_all)
 
-*Nature Mental Health* · **0.65** · 2026-11-30
+*Psychiatry Research / PubMed* · **0.75** · 2026-11-19
 
-`self-harm` `personality disorder` `epidemiology` `primary care` `adults`
+`adolescents` `suicidal youth` `trajectories` `risk stratification` `intensive outpatient`
 
-Nationwide primary care record analysis of 36 million adults examines temporal patterns in personality disorder diagnoses and co-occurring recorded self-harm.
+Measurement-based care data from 360 adolescents (mean age 15.2 years) in an intensive outpatient program for depressed and suicidal youth characterizing persistent symptom trajectories and risk stratification.
 
 <details><summary>Abstract snippet</summary>
 
-Nature Mental Health, Published online: 30 November 2026; doi:10.1038/s44220-026-00759-6 A nationwide analysis of primary care records from 36 million adults in England assessed temporal patterns in personality disorder diagnoses and their association with recorded self-harm across demographic groups.
+BACKGROUND: Depression and suicidality in adolescents are major public health concerns, and intensive outpatient programs (IOPs) provide a critical level of care between hospitalization and standard outpatient treatment. Clinical response to IOP is heterogeneous, yet few studies have characterized symptom trajectories or risk stratification in this setting. METHODS: We analyzed measurement-based care data from 360 adolescents (mean age 15.2 years; 78.9% female at birth) treated in the Services…
+
+</details>
+
+### [Psychosocial interventions for non-suicidal self-injury and self-harm outcomes in adolescents: A systematic review and network meta-analysis.](https://pubmed.ncbi.nlm.nih.gov/43133568/)
+
+*BMC Psychol (PubMed)* · **0.73** · 2026-09-15
+
+`NSSI` `adolescents` `network meta-analysis` `psychosocial intervention` `self-harm`
+
+Systematic review and network meta-analysis comparing psychosocial interventions specifically for adolescent NSSI and self-harm occurrence and severity, separated from pharmacological treatments.
+
+<details><summary>Abstract snippet</summary>
+
+BACKGROUND: Non-suicidal self-injury (NSSI) and self-harm are common during adolescence and are associated with later suicidal behavior, psychiatric morbidity, and functional impairment. Previous evidence syntheses have often combined psychosocial and pharmacological treatments or pooled conceptually distinct self-harm outcomes. We therefore compared psychosocial interventions specifically and synthesized dichotomous NSSI/self-harm occurrence, continuous NSSI/self-harm severity, and broader…
+
+</details>
+
+### [School-based suicide prevention interventions for suicidal adolescents: a meta-analysis of effects on depression, anxiety, and hopelessness.](https://pubmed.ncbi.nlm.nih.gov/43118385/)
+
+*J Ment Health (PubMed)* · **0.72** · 2026-12-01
+
+`suicide prevention` `adolescents` `meta-analysis` `school-based` `intervention`
+
+Meta-analysis of randomized, cluster-randomized, and controlled quasi-experimental school-based suicide prevention interventions in adolescents with prior suicidal ideation or attempts, evaluating depression, anxiety, and hopelessness.
+
+<details><summary>Abstract snippet</summary>
+
+OBJECTIVES: This systematic review and meta-analysis evaluated the effectiveness of school-based suicide prevention interventions in reducing depression, anxiety, and hopelessness among adolescents with a history of suicidal ideation or suicide attempts. METHODS: A comprehensive search of PubMed, Cochrane Library, Web of Science, and Google Scholar was conducted between October and November 2025. Randomized, cluster-randomized, and controlled quasi-experimental studies involving adolescents…
+
+</details>
+
+### [How parental-adolescent psychological flexibility shapes self-injury risk: Evidence from a cubic response surface framework.](https://pubmed.ncbi.nlm.nih.gov/43128163/)
+
+*J Res Adolesc (PubMed)* · **0.72** · 2026-12-01
+
+`NSSI` `adolescent` `psychological flexibility` `longitudinal` `family`
+
+Two-wave longitudinal study of 2,369 Chinese junior high students (mean age 13.78) and parents tests joint parent-adolescent psychological flexibility congruence and discrepancy in relation to adolescent NSSI using response surface analysis.
+
+<details><summary>Abstract snippet</summary>
+
+Adolescent non-suicidal self-injury (NSSI) is associated with both individual psychological processes and family context, yet little is known about whether adolescents' psychological flexibility and parents' parenting-specific psychological flexibility are jointly associated with NSSI. This two-wave longitudinal study followed 2369 junior high school students (Mage = 13.78, 50.3% male) and their parents in China to examine whether parent-adolescent congruence and discrepancy in psychological…
+
+</details>
+
+### [Childhood maltreatment or school bullying: which has a greater impact on suicidal behaviours? A latent class analysis of 20,503 adolescents from five provinces in China.](https://pubmed.ncbi.nlm.nih.gov/43134165/)
+
+*Epidemiol Psychiatr Sci (PubMed)* · **0.70** · 2026-12-04
+
+`suicidal behaviour` `adolescents` `maltreatment` `bullying` `latent class`
+
+Latent class analysis of 20,503 Chinese secondary students comparing childhood maltreatment and school bullying exposure classes for severity of effects on suicidal behaviours.
+
+<details><summary>Abstract snippet</summary>
+
+AIMS: Suicide has remained a persistent concern in the field of public health and has garnered increasing attention in clinical research. Numerous studies have shown that both childhood maltreatment and school bullying are associated with suicide. This study aims to identify distinct latent exposure classes of childhood maltreatment and school bullying among Chinese adolescents and compare the severity of their effects on suicidal behaviours. METHODS: Data from 20,503 Chinese secondary students…
+
+</details>
+
+### [Partial identification of suicide outcome disparities under incomplete recording in United States high school students.](https://pubmed.ncbi.nlm.nih.gov/43129040/)
+
+*Front Psychol (PubMed)* · **0.70** · 2026-11-18
+
+`adolescent suicide` `YRBS` `disparities` `partial identification` `epidemiology`
+
+Uses five Youth Risk Behavior Survey waves (2015-2023, N=81,401) to estimate suicide ideation, planning and attempt disparities under incomplete recording via partial identification.
+
+<details><summary>Abstract snippet</summary>
+
+BACKGROUND: A group difference estimated among students with a recorded response and the corresponding population difference are distinct quantities when sensitive outcomes are incompletely recorded. METHODS: We analyzed five national Youth Risk Behavior Survey waves from 2015 to 2023; unweighted N = 81,401. Ideation, planning, attempt, and medically treated attempt were analyzed separately among students whose group variable was recorded and classifiable. We report recorded outcome differences…
+
+</details>
+
+### [Adverse childhood experience trajectories and adolescent self-harm, other-harm, and dual-harm: the potential mediating role of social safety schemas.](https://pubmed.ncbi.nlm.nih.gov/43144951/)
+
+*J Child Psychol Psychiatry (PubMed)* · **0.68** · 2026-12-06
+
+`self-harm` `adolescents` `ACEs` `trajectories` `social safety`
+
+Adverse childhood experience trajectories from ages 3 to 11 examined for associations with adolescent self-harm, other-harm, and dual-harm, with social safety schemas as potential mediators.
+
+<details><summary>Abstract snippet</summary>
+
+BACKGROUND: Although adverse childhood experiences (ACEs) are associated with adolescent self-harm, other-harm, and dual-harm (co-occurrence of self-harm and harm toward others), less is known about how ACE trajectories relate to these outcomes and whether social safety schemas (beliefs and expectations about safety, trust, and belonging in social relationships) account for part of these associations. This study aimed to identify ACE trajectories from ages 3 to 11, examine their associations…
+
+</details>
+
+### [Network analysis of non-suicidal self-injury risk: school bullying, depressive symptoms, and psychotic-like experiences in 15,968 Chinese students.](https://pubmed.ncbi.nlm.nih.gov/43127652/)
+
+*BMC Psychol (PubMed)* · **0.68** · 2026-09-14
+
+`NSSI` `network analysis` `adolescents` `bullying` `depression`
+
+Cross-sectional network analysis of 15,968 students aged 12-24 years from Hunan province examining school bullying, depressive symptoms, and psychotic-like experiences in relation to NSSI risk.
+
+<details><summary>Abstract snippet</summary>
+
+BACKGROUND: Non-suicidal self-injury (NSSI) is a major public health concern. While several factors have been associated with NSSI, their complex interactions and joint effects on NSSI remain unclear. This study examined the factors associated with NSSI using network analysis. METHODS: This cross-sectional study included 15,968 students aged 12-24 years from Hunan province, China, selected using convenience sampling between October 2021 and October 2022. An online questionnaire was administered…
+
+</details>
+
+### [Factors influencing prevention and support in relation to self-harm and suicidal behaviours in schools and youth organisations: A qualitative study of frontline staff and external support providers in England.](https://pubmed.ncbi.nlm.nih.gov/43131272/)
+
+*PLOS Ment Health (PubMed)* · **0.68** · 2026-12-03
+
+`self-harm` `suicide prevention` `schools` `youth` `qualitative`
+
+Explores barriers and facilitators for school and youth organisation staff responding to young people's self-harm and suicidal behaviours, based on 29 interviews and a focus group with 34 professionals in England.
+
+<details><summary>Abstract snippet</summary>
+
+Self-harm and suicide among young people are significant public health challenges in the UK, and schools and youth organisations have an important role in providing early intervention and support. This study explored the barriers and facilitators experienced by staff in responding to young people's self-harm and suicidal behaviours, the support available to them, and perceived gaps in provision. We conducted 29 individual interviews and one focus group with 34 professionals working across…
 
 </details>
 
@@ -239,83 +287,127 @@ Nature Mental Health, Published online: 30 November 2026; doi:10.1038/s44220-026
 
 ## Intensive longitudinal & sensing
 
-### [Data-driven personalization of just-in-time adaptive mental health intervention via two-stage reinforcement learning approach.](https://pubmed.ncbi.nlm.nih.gov/43073432/)
+### [Can passive smartphone sensors predict alcohol or cannabis use in body dysmorphic disorder? A machine learning study with multiple validation frameworks.](https://pubmed.ncbi.nlm.nih.gov/43117019/)
 
-*NPJ Digit Med (PubMed)* · **0.87** · 2026-08-08
+*Psychol Med (PubMed)* · **0.80** · 2026-12-01
 
-`micro-randomized trial` `reinforcement learning` `JITAI` `depression` `personalization`
+`passive sensing` `smartphone sensors` `machine learning` `validation`
 
-Two-stage offline reinforcement learning trained on a six-week micro-randomized trial (N=190) to jointly optimize timing and type of JITAI delivery for next-day depression improvement. Directly on target for micro-randomized design plus person-specific intervention optimization.
-
-<details><summary>Abstract snippet</summary>
-
-Most digital mental health interventions still deliver uniform content, without accounting for how a user's fluctuating psychological state interacts with their stable individual characteristics. We propose a two-stage offline reinforcement learning (RL) framework, trained on data from a six-week micro-randomized trial (N=190), that jointly considers both the timing and the type of intervention delivery, with the goal of maximizing the next-day improvement in a composite score of depression,…
-
-</details>
-
-### [Individual Heterogeneity in Mood-Behavior Associations Revealed by Wearable and Smartphone Digital Phenotyping](https://www.medrxiv.org/content/10.64898/2026.11.27.26369013v1?rss=1)
-
-*medRxiv Psychiatry* · **0.82** · 2026-11-30
-
-`digital phenotyping` `wearables` `smartphone` `mood` `heterogeneity`
-
-Wearable and smartphone digital phenotyping characterizes individual-specific heterogeneity in mood-behavior associations over continuous follow-up.
+Tests whether passive smartphone sensor features predict daily alcohol and cannabis use in body dysmorphic disorder beyond participant characteristics, using multiple validation frameworks.
 
 <details><summary>Abstract snippet</summary>
 
-The advent of wearable devices and smartphones has enabled continuous, objective assessment of health behaviors and has helped to elucidate the relationship between these behaviors and mental health at a population level. However, with limitations in sample size and longitudinal follow-up, studies to date have not elucidated the presence and nature of heterogeneity in sensitivity of these digitally-assessed health behaviors between individuals. Here, we characterize individual-specific…
+BACKGROUND: Digital phenotyping using smartphone sensors has been widely proposed for real-time monitoring of psychiatric risk and just-in-time interventions. However, accuracy estimates vary widely by validation strategy, and few studies have tested whether passive sensor features add predictive value beyond readily available participant characteristics. We applied a rigorous validation and feature decomposition framework to predict daily alcohol and cannabis use, clinically important outcomes…
 
 </details>
 
-### [Young people at risk of suicide. Ecological momentary assessment and digital safety planning in a case series.](https://pubmed.ncbi.nlm.nih.gov/43075081/)
+### [An App-Delivered Just-in-Time Adaptive Intervention for Gambling in Adults (GamblingLess: In-The-Moment): Microrandomized Optimization Trial and Single-Arm Outcome Evaluation.](https://pubmed.ncbi.nlm.nih.gov/43122669/)
 
-*Front Psychiatry (PubMed)* · **0.80** · 2026-11-03
+*J Med Internet Res (PubMed)* · **0.78** · 2026-11-27
 
-`EMA` `safety planning` `youth` `suicide risk` `case series`
+`JITAI` `micro-randomized trial` `gambling` `app intervention`
 
-Case series tests feasibility, acceptability, and clinical trajectories of EMA plus digital safety planning for young people at risk of suicide after a crisis.
+Microrandomized optimization trial of app-delivered JITAI for gambling targets proximal reductions in gambling episodes via craving, self-efficacy and outcome expectancies.
 
 <details><summary>Abstract snippet</summary>
 
-BACKGROUND: Young people remain at high risk of recurrent suicidal behavior following a suicidal crisis, highlighting the need for innovative strategies to support post-crisis care. Digital interventions, including Ecological Momentary Assessment (EMA) and digital Safety Planning, may facilitate continuous monitoring and personalized support during this vulnerable period, describing the feasibility, acceptability, and clinical trajectories associated with EMA and digital Safety Planning across…
+BACKGROUND: GamblingLess: In-The-Moment is an app-based just-in-time adaptive intervention (JITAI), informed by the Dynamic Model of Relapse, that delivers tailored interventions during moments of cognitive vulnerability to people seeking to reduce or quit gambling. It aims to reduce gambling symptom severity through short-term reductions in gambling episodes (primary proximal outcome) by improving craving intensity, self-efficacy, or positive outcome expectancies (secondary proximal outcomes).…
 
 </details>
 
-### [An App-Delivered Just-in-Time Adaptive Intervention for Gambling in Adults (GamblingLess: In-The-Moment): Microrandomized Optimization Trial and Single-Arm Outcome Evaluation](https://www.jmir.org/2026/1/e79852)
+### [Non-invasive AI biomarker for detecting antidepressant exposure and supporting remote adherence monitoring.](https://pubmed.ncbi.nlm.nih.gov/43120044/)
 
-*JMIR* · **0.76** · 2026-11-27
+*Nat Biomed Eng (PubMed)* · **0.74** · 2026-12-01
 
-`JITAI` `microrandomized optimization` `proximal outcomes` `addiction` `app-delivered`
+`wearable` `transformer` `sleep` `antidepressant adherence` `AI biomarker`
 
-App-based JITAI for gambling with a microrandomized optimization trial plus single-arm outcome evaluation, targeting craving, self-efficacy, and outcome expectancies as proximal targets. Optimization trial design transfers directly even though the outcome is not suicidality.
+Presents a transformer-based model detecting antidepressant exposure from a single night of sleep recorded by a consumer wearable to support remote adherence monitoring.
 
 <details><summary>Abstract snippet</summary>
 
-Background: GamblingLess: In-The-Moment is an app-based just-in-time adaptive intervention (JITAI), informed by the Dynamic Model of Relapse, that delivers tailored interventions during moments of cognitive vulnerability to people seeking to reduce or quit gambling. It aims to reduce gambling symptom severity through short-term reductions in gambling episodes (primary proximal outcome) by improving craving intensity, self-efficacy, or positive outcome expectancies (secondary proximal outcomes).…
+Antidepressant non-adherence is pervasive, driving relapse, hospitalization, suicide risk and billions in avoidable costs. Clinicians need tools that detect non-adherence, yet prior methods are either invasive (serum assays and neuroimaging) or proxy-based and inaccurate (pill counts and pharmacy refills). Here we present a non-invasive biomarker that detects antidepressant exposure from a single night of sleep. A transformer-based model analyses sleep data from a consumer wearable or…
 
 </details>
 
-### [Annual Research Review: Ecological momentary assessment in child and adolescent psychopathology - insights, challenges, and future directions.](https://pubmed.ncbi.nlm.nih.gov/43074137/)
+### [How to design an experience sampling method (ESM) study with ESMira: A cookbook.](https://pubmed.ncbi.nlm.nih.gov/43133020/)
 
-*J Child Psychol Psychiatry (PubMed)* · **0.75** · 2026-11-23
+*Behav Res Methods (PubMed)* · **0.72** · 2026-12-03
 
-`EMA` `child` `adolescent` `psychopathology` `review`
+`experience sampling` `ESMira` `study design` `tutorial`
 
-Annual review synthesizes ecological momentary assessment work across child and adolescent psychopathology, highlighting within-person dynamic insights and methodological challenges.
+Tutorial cookbook for designing, deploying and managing complex experience sampling studies with open-source ESMira web and mobile apps on own server infrastructure.
 
 <details><summary>Abstract snippet</summary>
 
-Ecological momentary assessment (EMA) is a powerful method for understanding daily-life processes associated with the etiology and phenomenology of child and adolescent psychopathology. The present review synthesizes recent work using EMA to reveal novel insights - as well as unique challenges - associated with this methodology across child and adolescent diagnostic categories and domains of psychopathology. We highlight the strengths of EMA for illuminating dynamic, within-person,…
+The experience sampling method (ESM) has become a central approach for capturing everyday experiences, yet the technical aspects of study setup can be challenging for researchers. ESMira is an open-source, decentralized ESM ecosystem that combines a web-based administration interface with Android and iOS apps, enabling researchers to design, deploy, and manage state-of-the-art, complex ESM studies on their own server infrastructure. In this tutorial, we provide a step-by-step "cookbook" for…
 
 </details>
+
+### [The daily-life reward feedback loop in young adults across depressive symptoms: An experience sampling study.](https://pubmed.ncbi.nlm.nih.gov/43137934/)
+
+*Appl Psychol Health Well Being (PubMed)* · **0.70** · 2026-12-01
+
+`experience sampling` `depression` `reward` `young adults`
+
+21-day experience sampling with five daily prompts in 202 young adults links current and anticipated pleasure to activity engagement across depressive symptoms.
+
+<details><summary>Abstract snippet</summary>
+
+Anhedonia, a predictor of depression, is characterised by disruptions in reward processing that are acutely experienced in the daily lives of young adults. However, how current and anticipated pleasure are linked with activity engagement in real time, and how depressive symptoms moderate this interaction, remains unclear. The present study used a 21-day experience sampling method with five daily prompts in 202 young adults (Mage = 22.33 years, SD = 2.56) whose CES-D scores ranged from 0 to 39.…
+
+</details>
+
+### [The relationship between regularity of nighttime rest behavior and depressive symptoms in everyday home-life using smartphone-based sensor data](https://www.sciencedirect.com/science/article/pii/S0165032726016162?dgcid=rss_sd_all)
+
+*J Affective Disorders* · **0.70**
+
+`smartphone sensing` `depression` `sleep regularity` `daily life`
+
+Examines regularity of nighttime rest behavior in relation to depressive symptoms in everyday home life using smartphone-based sensor data.
+
+### [Mobile and Wearable Sensor–Based Machine Learning for Autism Detection: Systematic Review and Three-Level Diagnostic Meta-Analysis](https://www.jmir.org/2026/1/e98575)
+
+*JMIR* · **0.68** · 2026-12-04
+
+`wearable sensors` `machine learning` `autism` `meta-analysis`
+
+Systematic review and three-level diagnostic meta-analysis of mobile and wearable sensor machine learning for autism detection from behavioral, motor, physiological and interactional streams.
+
+<details><summary>Abstract snippet</summary>
+
+Background: Autism spectrum disorder (ASD) is a lifelong neurodevelopmental condition affecting approximately 1%‐2% of the population, yet specialist-led diagnosis is costly and frequently delayed. Mobile devices and wearable sensors capture rich streams of behavioral, motor, physiological, and interactional data covering a broader range of diagnosis-relevant features than any single social-behavioral criterion. Machine learning (ML) offers a pathway for translating such signals into scalable…
+
+</details>
+
+### [Drinking to Cope and Negative Affect: Relief Versus Exacerbation.](https://pubmed.ncbi.nlm.nih.gov/43144600/)
+
+*Subst Use Misuse (PubMed)* · **0.68** · 2026-12-06
+
+`intensive longitudinal` `alcohol use` `negative affect` `young adults`
+
+Intensive longitudinal daily reports for 30 days in 689 young adults test whether drinking to cope brings relief or exacerbation of negative affect and depleted self-control.
+
+<details><summary>Abstract snippet</summary>
+
+OBJECTIVE: We used an intensive longitudinal design to examine whether drinking to cope (DTC) is perceived as providing both relief and exacerbation of distress. We further examined whether these perceptions were uniquely related to temporally proximal affective states and symptoms of depleted self-control, independent of drinking level, and other possible confounders. METHOD: Our sample of young adults (N = 689; 52% women; Mage = 31.0, SD = 1.3) reported for 30 days using a web-based daily…
+
+</details>
+
+### [Objectively Measured Smartphone Use Is Associated With Worse Sleep Health Among Adolescents: The Stony Brook University MEDiA Study](https://www.sciencedirect.com/science/article/pii/S1054139X26003848?dgcid=rss_sd_all)
+
+*J Adolescent Health* · **0.68**
+
+`adolescents` `smartphone use` `sleep health` `objective measurement`
+
+Links objectively measured smartphone use to worse sleep health among adolescents in the Stony Brook University MEDiA Study.
 
 ### [Measuring Substance Use With Ecological Momentary Assessment: Scoping Review of Methods and Key Recommendations for a Methodological and Reporting Framework.](https://pubmed.ncbi.nlm.nih.gov/43108566/)
 
-*J Med Internet Res (PubMed)* · **0.72** · 2026-11-25
+*J Med Internet Res (PubMed)* · **0.68** · 2026-11-25
 
-`EMA` `scoping review` `measurement framework` `reporting standards` `substance use`
+`EMA` `substance use` `measurement` `scoping review`
 
-Scoping review of EMA methods for substance use proposing a methodological and reporting framework to replace retrospective recall. A substantive measurement-methodology synthesis, albeit for substance use rather than self-harm outcomes.
+Scoping review of ecological momentary assessment methods for substance use measurement, addressing over-reliance on retrospective recall for episodic and contextual use.
 
 <details><summary>Abstract snippet</summary>
 
@@ -323,105 +415,67 @@ BACKGROUND: Substance use disorders account for a significant portion of the dis
 
 </details>
 
-### [The relationship between regularity of nighttime rest behavior and depressive symptoms in everyday home-life using smartphone-based sensor data](https://www.sciencedirect.com/science/article/pii/S0165032726016162?dgcid=rss_sd_all)
+### [Third-place visits and well-being: Insights from longitudinal passive sensing data.](https://pubmed.ncbi.nlm.nih.gov/43131344/)
 
-*J Affective Disorders* · **0.71**
+*PLOS Digit Health (PubMed)* · **0.66** · 2026-12-03
 
-`passive sensing` `smartphone sensors` `sleep regularity` `depression` `home-life`
+`passive sensing` `location data` `well-being` `longitudinal`
 
-Smartphone-based sensor data used to link regularity of nighttime rest behavior to depressive symptoms in everyday home life. Passive sensing of a mood outcome, exactly the modality class of interest, with no sample or validation details given.
-
-### [The Ecological Momentary Assessment of Broad Depressive and Anxiety Symptoms.](https://pubmed.ncbi.nlm.nih.gov/43079877/)
-
-*Assessment (PubMed)* · **0.70** · 2026-11-24
-
-`EMA` `depression` `anxiety` `intraindividual structure` `psychometrics`
-
-Fourteen days of thrice-daily EMA in 294 university students estimating the intraindividual structure of depressive and anxiety symptoms against retrospective reports. Relevant to momentary measurement, limited by an unselected undergraduate sample and no computational risk modeling.
+Longitudinal passive SensorKit location data over 18,795 person-days in 410 first-year medical residents links third-place visits to well-being.
 
 <details><summary>Abstract snippet</summary>
 
-Prior research highlights the importance of fluctuations in anxiety and depressive symptoms for clinical assessment yet typically considers few symptoms. This study evaluated the intraindividual structure of depressive and anxiety symptoms measured via ecological momentary assessment (EMA). For 14 days, university students (N = 294) reported, via EMA, positive and negative affect and depressive and anxiety symptoms thrice daily. Participants then reported retrospectively on depressive and…
+Visiting locations outside home and workplace ("third places") are a potentially modifiable target for well-being intervention. However, evidence linking third places and better mental health has been limited by cross-sectional designs, self-reported location data, and small sample sizes. To overcome these limitations, we conducted a longitudinal study that passively collected 18,795 person-days of objective SensorKit location data from a national cohort of 410 first-year medical residents…
 
 </details>
 
-### [Objectively Measured Smartphone Use Is Associated With Worse Sleep Health Among Adolescents: The Stony Brook University MEDiA Study](https://www.sciencedirect.com/science/article/pii/S1054139X26003848?dgcid=rss_sd_all)
+### [Electroencephalographic features based machine learning model to predict antidepressant treatment outcomes in patients with major depressive disorder](https://www.sciencedirect.com/science/article/pii/S0165178126006906?dgcid=rss_sd_all)
 
-*J Adolescent Health* · **0.70**
+*Psychiatry Research* · **0.66**
 
-`adolescents` `objective smartphone use` `sleep health` `sensing` `youth`
+`EEG` `machine learning` `major depressive disorder` `antidepressant outcomes` `biomarker`
 
-Objectively measured smartphone use associated with worse sleep health in adolescents in the Stony Brook MEDiA study. Youth sample with objective device sensing, though the outcome is sleep rather than suicidality and no abstract is supplied.
+Electroencephalographic-feature machine learning model to predict antidepressant treatment outcomes in major depressive disorder. Biosignal-based psychiatric prediction aligns with sensing and biomarker interests, though no suicide outcome or longitudinal monitoring is stated.
 
-### [Physiological wearable-derived signals in bipolar disorder: A scoping review of naturalistic studies](https://www.sciencedirect.com/science/article/pii/S0165032726015429?dgcid=rss_sd_all)
+### [Socializing in the Digital Era: Examining How Social Activities Influence Momentary Emotions in Mothers of Infants.](https://pubmed.ncbi.nlm.nih.gov/43143814/)
 
-*J Affective Disorders* · **0.69**
+*Affect Sci (PubMed)* · **0.66** · 2026-09-02
 
-`wearables` `bipolar disorder` `scoping review` `naturalistic` `physiological signals`
+`momentary emotions` `socializing` `mothers of infants` `internalizing symptoms`
 
-Scoping review of naturalistic studies using physiological wearable-derived signals in bipolar disorder. Maps the wearable evidence base in a mood disorder population, with the usual limitations of a scoping review.
-
-### [Implementation of Sensor-Augmented Conversational Agent for Personalized Lifestyle Support in Older Adults With Mild Cognitive Impairment: 2-Week, Single Arm, Feasibility Study.](https://pubmed.ncbi.nlm.nih.gov/43084253/)
-
-*JMIR Form Res (PubMed)* · **0.68** · 2026-11-24
-
-`JITAI` `wearables` `feasibility` `conversational agent` `older adults`
-
-Two-week single-arm feasibility study of a sensor-augmented JITAI delivered by smartphone conversational agent plus fitness tracker to older adults with mild cognitive impairment. Right design family, but feasibility endpoints in an elderly sample with no optimization or psychiatric risk outcome.
+Examines how different forms of socializing relate to momentary emotions in mothers of infants, testing whether depression and anxiety symptoms modify those within-person associations.
 
 <details><summary>Abstract snippet</summary>
 
-BACKGROUND: Early lifestyle interventions may reduce dementia-related cognitive decline, but individuals with cognitive impairment often face barriers to accessing and maintaining such interventions. Smartphone apps and wearables may offer low-burden, real-time support. OBJECTIVE: This study examined the feasibility and acceptability of a 2-week sensor-augmented just-in-time adaptive intervention (JITAI) delivered via smartphone-based conversational agents (CAs) and a wearable fitness tracker…
+The transition to parenthood is a period of heightened emotion; while deeply rewarding, it is also a stressful time, marked by an increased risk of mental health problems. Socializing is vital for parents' mental health and may buffer these risks. However, little is known about how different forms of socializing relate to parents' emotional well-being, or how individual differences in internalizing symptoms (depression and anxiety) may modify these associations. The present study examined…
 
 </details>
 
-### [Digital phenotyping for monitoring mental health outcomes in patients with cancer: a scoping review.](https://pubmed.ncbi.nlm.nih.gov/43079378/)
+### [Investigating the dynamic relationship between anxiety and spatial memory using autonomous ecological momentary assessment](https://www.nature.com/articles/s41746-026-03493-6)
 
-*BMC Cancer (PubMed)* · **0.66** · 2026-10-19
+*npj Digital Medicine* · **0.62** · 2026-12-06
 
-`digital phenotyping` `scoping review` `cancer` `anxiety` `depression`
+`EMA` `anxiety` `spatial memory` `dynamic relationship`
 
-Scoping review of digital phenotyping for anxiety, depression, and distress in patients with cancer, using passive continuous behavioral and physiological collection. Relevant modality and outcomes, but a review in an oncology population with no modeling contribution.
+Uses autonomous ecological momentary assessment to investigate dynamic relationship between anxiety and spatial memory.
 
 <details><summary>Abstract snippet</summary>
 
-BACKGROUND: Patients with cancer often experience anxiety, depression, psychological distress, and fear throughout diagnosis, treatment, and rehabilitation. Conventional mental health assessment relies mainly on periodic clinical evaluations and patient-reported measures, which may increase patient burden and inadequately capture dynamic psychological changes in daily life. Digital phenotyping enables the passive and continuous collection of behavioral and physiological data through…
+npj Digital Medicine, Published online: 06 December 2026; doi:10.1038/s41746-026-03493-6 Investigating the dynamic relationship between anxiety and spatial memory using autonomous ecological momentary assessment
 
 </details>
 
-### [Wear time matters: optimising wearables for clinically aligned and personalised health monitoring](https://www.sciencedirect.com/science/article/pii/S2589750026000671?dgcid=rss_sd_all)
+### [Advances in digital phenotyping for relapse risk monitoring and community-based treatment and rehabilitation in methamphetamine use disorder.](https://pubmed.ncbi.nlm.nih.gov/43134867/)
 
-*Lancet Digital Health* · **0.65**
+*Front Psychiatry (PubMed)* · **0.60** · 2026-11-05
 
-`wearables` `wear time` `measurement reliability` `personalized monitoring`
+`digital phenotyping` `EMA` `passive sensing` `relapse risk`
 
-Wear time as a determinant of clinically aligned, personalised health monitoring from wearables. Speaks directly to data quantity and measurement reliability concerns in passive sensing; no summary provided, so scored from title alone.
-
-### [Ecological momentary assessment of anxiety and depression in individuals with early-treated phenylketonuria.](https://pubmed.ncbi.nlm.nih.gov/43110362/)
-
-*J Affect Disord (PubMed)* · **0.63** · 2026-11-28
-
-`EMA` `anxiety` `depression` `phenylketonuria` `adults`
-
-EMA of anxiety and depressive symptoms in adults with early-treated phenylketonuria, motivated by recall bias in retrospective self-report. Correct design but an adult rare-disease sample with no suicide or computational angle.
+Uses smartphones, wearables, ecological momentary assessment and passive sensing to monitor relapse risk in daily life for methamphetamine use disorder community-based care.
 
 <details><summary>Abstract snippet</summary>
 
-BACKGROUND: In addition to cognitive difficulties, individuals with early-treated phenylketonuria (PKU) may be at increased risk for anxiety and depression. However, previous findings are mixed, potentially due to reliance on retrospective self-report measures that are vulnerable to recall bias and lose resolution of day-to-day symptom fluctuations. The present study used ecological momentary assessment (EMA) to evaluate anxiety and depressive symptoms in adults with PKU in real-world settings.…
-
-</details>
-
-### [Measuring the Mind Through the Body: A Critical Integrative Narrative Review of Stress and Psychological Inference in Consumer Wearables.](https://pubmed.ncbi.nlm.nih.gov/43089204/)
-
-*Healthcare (Basel) (PubMed)* · **0.63** · 2026-11-13
-
-`consumer wearables` `validation standards` `stress inference` `narrative review` `measurement validity`
-
-Critical integrative narrative review asking which validation claims for consumer-wearable stress and affect inference are actually supported, separating physiological stress from subjective distress and psychiatric symptoms. Framed as a narrative review, but the content is a substantive validity appraisal of sensing.
-
-<details><summary>Abstract snippet</summary>
-
-Background/Objectives: Consumer wearables measure physiological and behavioural signals that may correlate with stress or affect, but physiological stress, subjective distress and psychiatric symptoms require different validation standards. This critical integrative narrative review examines which validation claims are supported and under which conditions. Methods: Structured literature searches were conducted from 9 April to 30 August 2026 in PubMed/MEDLINE, Scopus, Web of Science, APA…
+Methamphetamine use disorder (MUD) lacks widely approved pharmacological treatments with consistent efficacy, and community-based care relies largely on psychosocial interventions. Earlier identification of relapse risk in daily life is therefore a practical priority. Digital phenotyping uses smartphones, wearable devices, ecological momentary assessment (EMA), and passive sensing to collect repeated information on behavior, activity rhythms, subjective states, and environmental exposure in…
 
 </details>
 
@@ -433,9 +487,9 @@ Background/Objectives: Consumer wearables measure physiological and behavioural 
 
 *Multivariate Behav Res (PubMed)* · **0.90** · 2026-11-29
 
-`intensive longitudinal` `machine learning` `dynamical systems` `simulation` `methods`
+`machine learning` `intensive longitudinal` `dynamical systems` `hyperparameter tuning`
 
-Uses dynamical-systems-inspired simulations to address machine-learning modeling of intensive longitudinal data, including dynamic summary features and hyperparameter tuning.
+Uses simulations inspired by dynamical systems to address ML for intensive longitudinal data, including dynamic summary features and hyperparameter tuning.
 
 <details><summary>Abstract snippet</summary>
 
@@ -443,13 +497,27 @@ The last decade has evidenced increased integration of machine learning (ML) met
 
 </details>
 
+### [Empirical dynamic modeling for forecasting psychological time series.](https://pubmed.ncbi.nlm.nih.gov/43113837/)
+
+*Behav Res Methods (PubMed)* · **0.88** · 2026-11-30
+
+`empirical dynamic modeling` `forecasting` `nonlinear dynamics` `time series`
+
+Evaluates empirical dynamic modeling for forecasting emotional dynamics in intensive longitudinal data from 101 participants across approximately 90 observations against three alternatives.
+
+<details><summary>Abstract snippet</summary>
+
+Empirical dynamic modeling (EDM) is a data-driven forecasting approach for analyzing nonlinear and state-dependent dynamics in time-series data. This study evaluated EDM as a practical forecasting method for intensive longitudinal psychological time series, focusing on emotional dynamics. Using intensive longitudinal data from 101 participants reporting three emotional states (Happy, Angry, and Sad) across approximately 90 observations, we compared EDM with three commonly used approaches in…
+
+</details>
+
 ### [Revealing state changes in momentary affect during treatment for depression using hidden Markov modeling.](https://pubmed.ncbi.nlm.nih.gov/43111966/)
 
-*J Psychopathol Clin Sci (PubMed)* · **0.80** · 2026-11-30
+*J Psychopathol Clin Sci (PubMed)* · **0.82** · 2026-11-30
 
-`hidden Markov model` `latent states` `EMA` `affect dynamics` `Bayesian multilevel`
+`hidden Markov model` `EMA` `depression` `latent states`
 
-Bayesian multilevel hidden Markov modeling of intensive EMA (M = 502 observations per person) in 29 individuals undergoing psychotherapy for major depression, targeting nonlinear latent affective state transitions. Small single-site N is the main limitation for a method keyed to short-timescale state change.
+Applies Bayesian multilevel hidden Markov modeling to intensive EMA (mean 502 observations per person) in 29 depressed patients to track latent affective states during psychotherapy.
 
 <details><summary>Abstract snippet</summary>
 
@@ -457,13 +525,71 @@ During psychological treatment, depressed individuals often show varied and nonl
 
 </details>
 
+### [Incorporating positive youth development into anxiety disorders and anxiety subtypes predictions: A longitudinal machine learning study](https://www.sciencedirect.com/science/article/pii/S0165178126006724?dgcid=rss_sd_all)
+
+*Psychiatry Research* · **0.71**
+
+`youth` `anxiety` `longitudinal` `machine learning` `prediction`
+
+Longitudinal machine learning prediction of anxiety disorders and subtypes incorporating positive youth development in youth. Youth longitudinal prediction design is directly relevant to developmental psychopathology modeling, absent a suicide outcome in the title.
+
+### [Predicting Depression Risk in Early Intervention in Psychosis Services: A Machine Learning Study Utilizing Electronic Health Records and Natural Language Processing.](https://pubmed.ncbi.nlm.nih.gov/43116396/)
+
+*Psychother Psychosom (PubMed)* · **0.70** · 2026-10-27
+
+`machine learning` `NLP` `depression risk` `EHR` `prediction model`
+
+Machine learning models predicting depression risk from electronic health records and natural language processing in 3,559 patients accepted into South London and Maudsley Early Intervention in Psychosis services.
+
+<details><summary>Abstract snippet</summary>
+
+INTRODUCTION: Depression is prevalent in early psychosis and associated with poorer functional outcomes and suicide risk. Early identification of depression risk is critical to inform targeted interventions. This study aimed to develop models to predict depression risk using electronic health records (EHRs) from patients accepted into South London and Maudsley (SLaM) Early Intervention in Psychosis (EIP) services. METHODS: Electronic health records from 3,559 patients were analysed using a…
+
+</details>
+
+### [Development and validation of early warning scores predicting 24 h mortality addressing intercurrent medical interventions in Denmark: a multicentre retrospective cohort study of 2·08 million hospital encounters](https://www.sciencedirect.com/science/article/pii/S2589750026000907?dgcid=rss_sd_all)
+
+*Lancet Digital Health* · **0.70**
+
+`early warning` `prediction validation` `multicentre cohort` `mortality`
+
+Develops and validates 24-hour mortality early-warning scores in a multicentre retrospective cohort of 2.08 million Danish hospital encounters, addressing intercurrent medical interventions.
+
+### [Emotion-informed associative learning in large language models for mental health detection from speech.](https://pubmed.ncbi.nlm.nih.gov/43113756/)
+
+*Npj Ment Health Res (PubMed)* · **0.70** · 2026-08-20
+
+`large language model` `speech` `mental health detection` `NLP`
+
+Proposes Latent Emotion Proxy using large language models on standardized speech tasks to detect high risk of mental illness in non-clinical populations, addressing poor LLM performance on spontaneous speech.
+
+<details><summary>Abstract snippet</summary>
+
+Early detection of mental health risk in non-clinical, non-help-seeking populations is a persistent challenge. We investigate large language models (LLMs) for identifying individuals at high risk of mental illness using standardized speech tasks. LLMs perform poorly on spontaneous, non-declarative speech due to limited self-disclosure and the lack of suitable training data. To address this, we propose the Latent Emotion Proxy for Mental Health Detection with AI-integrated Decision-making…
+
+</details>
+
+### [Temporal Dynamics of Symptom Networks in Bulimia Nervosa During Dialectical Behavior Therapy Skills Training Group: A Dynamic Time Warp Approach.](https://pubmed.ncbi.nlm.nih.gov/43145523/)
+
+*Int J Eat Disord (PubMed)* · **0.69** · 2026-12-06
+
+`bulimia nervosa` `dynamic time warp` `symptom networks` `DBT` `longitudinal`
+
+Longitudinal Dynamic Time Warp network analysis of symptom interactions during 3-month DBT skills training and follow-up in 134 female patients with bulimia nervosa. Temporal modeling of treatment-related change transfers to short-timescale clinical dynamics, despite no suicide outcome.
+
+<details><summary>Abstract snippet</summary>
+
+OBJECTIVE: Dialectical Behavior Therapy (DBT), an evidence-based treatment that emphasizes emotion regulation, has shown efficacy in treating bulimia nervosa (BN). However, the temporal patterns of symptom change during treatment remain insufficiently understood. This study applied Dynamic Time Warp (DTW) network analysis to investigate dynamic symptom interactions during DBT and follow-up in patients with BN. METHODS: Longitudinal data from 134 female patients with BN receiving 3-month…
+
+</details>
+
 ### [CareMamba: Concept-Aware Representation Enhanced Mamba for Interpretable Multimodal Depression Detection.](https://pubmed.ncbi.nlm.nih.gov/43112190/)
 
-*IEEE J Biomed Health Inform (PubMed)* · **0.75** · 2026-11-30
+*IEEE J Biomed Health Inform (PubMed)* · **0.68** · 2026-11-30
 
-`state space model` `Mamba` `depression detection` `multimodal` `interpretability`
+`depression detection` `state space model` `multimodal ML` `interpretability`
 
-CareMamba uses a selective state space model for long-sequence modeling with concept-augmented acoustic and textual representations for interpretable depression detection. Technical sequence-modeling contribution, but no calibration or external validation is reported.
+Proposes interpretable tri-modal CareMamba state-space framework augmenting acoustic and textual representations with concept responses for depression detection.
 
 <details><summary>Abstract snippet</summary>
 
@@ -471,53 +597,75 @@ AI-driven depression detection provides a potential objective reference for ment
 
 </details>
 
-### [LUMEN: Longitudinal Unified Multimodal Foundation Learning with Explainable Integration across Imaging, Wearables, and Genomics](https://www.medrxiv.org/content/10.64898/2026.11.28.26368093v1?rss=1)
+### [Alcohol Use Disorder Prediction from Incomplete Survey Data: Deterministic andUncertainty-Aware Modeling](https://www.medrxiv.org/content/10.64898/2026.11.30.26368540v1?rss=1)
 
-*medRxiv Health Informatics* · **0.73** · 2026-11-30
+*medRxiv Health Informatics* · **0.68** · 2026-12-02
 
-`multimodal learning` `longitudinal` `wearables` `foundation model` `irregular sampling`
+`alcohol use disorder` `uncertainty-aware ML` `missing data` `Bayesian neural network` `prediction`
 
-LUMEN integrates structural MRI, functional connectivity, wearable, and genomic data under irregular, incompletely observed longitudinal visits via modality-specific encoders. Directly relevant longitudinal multimodal method, though no psychiatric phenotype is specified.
+Deterministic and uncertainty-aware machine learning for alcohol use disorder prediction from incomplete All of Us survey data, comparing mean and K-nearest-neighbor imputation with a Bayesian neural network. Missing-data and uncertainty handling directly addresses rigor concerns in psychiatric prediction modeling.
 
 <details><summary>Abstract snippet</summary>
 
-Multimodal biomedical data provide complementary information about human health and development, but longitudinal integration remains challenging when modalities differ in structure, are acquired at irregular visits, and are incompletely observed. We introduce LUMEN, a longitudinal unified multimodal foundation learning framework that integrates imaging, wearable, and genomic data. Modality-specific encoders are first pretrained for structural MRI, resting-state functional connectivity, BOLD…
+Alcohol Use Disorder (AUD) is a major public health concern, but large health datasets often contain substantial missing data that can affect predictive performance and model reliability. This study evaluates deterministic and uncertainty-aware machine learning approaches for AUD prediction using incomplete survey data from the All of Us Research Program. We compare deterministic neural networks using mean and K-nearest-neighbor (KNN) imputation, and a Bayesian Neural Network (BNN) using…
 
 </details>
 
-### [Longitudinal Associations Between Depressive Symptoms and Brain Structure Across Late Childhood and Adolescence: A Panel Network Analysis Study](https://www.sciencedirect.com/science/article/pii/S2667174326001370?dgcid=rss_sd_all)
+### [Latent phenotyping, explainable machine learning, and fairness in substance use disorder prediction: Evidence from the 2021 U.S. National Survey on Drug Use and Health](https://www.sciencedirect.com/science/article/pii/S0165178126007079?dgcid=rss_sd_all)
 
-*Biol Psychiatry GOS* · **0.72**
+*Psychiatry Research* · **0.68**
 
-`adolescence` `panel network analysis` `longitudinal` `brain structure` `depression`
+`substance use disorder` `explainable ML` `fairness` `latent phenotyping` `prediction`
 
-Panel network analysis of depressive symptoms and brain structure across late childhood and adolescence. Youth sample plus longitudinal network modeling of the target population, though no intensive longitudinal or predictive component is stated.
+Latent phenotyping with explainable machine learning and fairness analysis for substance use disorder prediction in the 2021 US National Survey on Drug Use and Health. Psychiatric prediction with fairness and interpretability directly matches methodological rigor interests, absent suicide or ILD measures in the title.
 
-### [Network analysis of autistic traits in children with autism and their parents: validation through follow-up data and eye-tracking technology.](https://pubmed.ncbi.nlm.nih.gov/43098990/)
+### [Emotional Valence as A Control Variable in A Generic Valence-Arousal-Dominance Dynamical System.](https://pubmed.ncbi.nlm.nih.gov/43143759/)
 
-*Transl Psychiatry (PubMed)* · **0.68** · 2026-09-04
+*Affect Sci (PubMed)* · **0.68** · 2026-06-27
 
-`network-analysis` `autism` `child` `longitudinal-validation`
+`dynamical systems` `emotion dynamics` `valence-arousal-dominance` `control variable`
 
-Uses network analysis of autistic traits in children and parents with follow-up data and eye-tracking validation. Child psychiatric network methods are relevant, but suicide and ILD are absent.
+Reframes valence-arousal-dominance dimensions as forces in a generic dynamical system with valence as the control variable, formalizing emotion dynamics without clinical data specified.
 
 <details><summary>Abstract snippet</summary>
 
-Owing to the influence of genetic and environmental factors, complex associations exist between autistic traits in children with autism spectrum disorder (ASD) and their parents. However, little is known about the structure or the temporal stability of these familial associations, particularly from a network perspective. This study used network analysis to examine the interrelationships and longitudinal stability of autistic traits, as measured by the Social Responsiveness Scale, Second Edition…
+A central aim of affective science has been to reduce the complexity of human emotional experience to a small set of continuous latent dimensions. Among the most influential is the Valence-Arousal-Dominance (VAD) framework. Traditionally, these dimensions are extracted as orthogonal factors using standard linear factor-analytic techniques. In this paper, we propose a different perspective: reframing the same components as forces within a dynamical system, with valence serving as the primary…
 
 </details>
 
-### [Unraveling the longitudinal dynamics of depressive symptoms and cognitive function in aging: insights from temporal network analysis.](https://pubmed.ncbi.nlm.nih.gov/43107651/)
+### [[Dynamical systems theory in psychiatry].](https://pubmed.ncbi.nlm.nih.gov/43138590/)
 
-*Aging Ment Health (PubMed)* · **0.66** · 2026-11-29
+*Med Sci (Paris) (PubMed)* · **0.67** · 2026-12-04
 
-`dynamic-networks` `GVAR` `depression` `longitudinal`
+`dynamical systems` `psychiatry` `nonlinear trajectories` `state space`
 
-Applies Panel Graphical Vector Autoregression to four waves of depressive symptoms and cognition in older adults. Longitudinal dynamical network modeling is relevant, though not suicide-focused or intensive longitudinal.
+Conceptual and computational overview of dynamical systems theory for modeling nonlinear, fluctuating psychiatric trajectories, including state concepts. Directly relevant framework for short-timescale risk processes, but presented as key concepts rather than a validated empirical advance.
 
 <details><summary>Abstract snippet</summary>
 
-OBJECTIVES: This study examined temporal relationships between depressive symptoms and cognitive functioning among Chinese middle-aged and older adults, using Panel Graphical Vector Autoregression to capture bidirectional dynamics and gender-specific patterns. METHODS: This study analyzed four waves of the China Health and Retirement Longitudinal Study (N = 10,027). Depressive symptoms were measured with the 10-item CESD, and cognitive functioning with episodic memory and mental intactness.…
+Contemporary psychiatry still struggles to adequately represent the temporal dimension of mental disorders. Psychiatric symptoms fluctuate, oscillate, stabilize, or change abruptly under the influence of biological, psychological, social, and environmental factors that interact with one another. Dynamical systems theory provides a conceptual and computational framework for modeling these nonlinear clinical trajectories. This article presents the key concepts of this approach, including state…
+
+</details>
+
+### [Enhancing diagnostic and prognostic prediction of child psychopathology via multivariate predictive modeling: Where are we and where do we need to go?](https://www.sciencedirect.com/science/article/pii/S2451902226003113?dgcid=rss_sd_all)
+
+*Biol Psychiatry CNNI* · **0.66**
+
+`child psychopathology` `multivariate prediction` `prognosis` `diagnostic prediction`
+
+Multivariate predictive modeling for diagnostic and prognostic prediction of child psychopathology, addressing where the field is and where it needs to go. Child-focused prediction synthesis is highly relevant to validated developmental risk models, though no specific suicide outcome is stated.
+
+### [Intergenerational dynamics of sleep disturbances and internalizing symptoms: A three-wave panel network in 6,612 parent-child dyads](https://www.nature.com/articles/s41398-026-04577-3)
+
+*Translational Psychiatry* · **0.66** · 2026-12-08
+
+`panel network` `longitudinal` `parent-child dyads` `internalizing symptoms` `sleep`
+
+Models sleep disturbances and internalizing symptoms across three waves in 6,612 parent-child dyads using panel network analysis, providing a longitudinal network approach relevant to developmental dynamics.
+
+<details><summary>Abstract snippet</summary>
+
+Translational Psychiatry, Published online: 08 December 2026; doi:10.1038/s41398-026-04577-3 Intergenerational dynamics of sleep disturbances and internalizing symptoms: A three-wave panel network in 6,612 parent-child dyads
 
 </details>
 
@@ -525,40 +673,26 @@ OBJECTIVES: This study examined temporal relationships between depressive sympto
 
 ## Adjacent mental health, genetics & neurobiology
 
-### [Neurotransmitter pathway-specific polygenic risk for psychiatric disorders and brain morphology in adolescents.](https://pubmed.ncbi.nlm.nih.gov/43086321/)
+### [Brain age in children and adolescents: Test-retest reliability across algorithms and MRI acquisition protocols](https://www.medrxiv.org/content/10.64898/2026.12.02.26369423v1?rss=1)
 
-*Mol Psychiatry (PubMed)* · **0.65** · 2026-11-25
+*medRxiv Psychiatry* · **0.65** · 2026-12-05
 
-`polygenic-risk` `adolescent` `brain-morphology` `psychiatric-genetics`
+`brain age` `adolescents` `neuroimaging` `reliability`
 
-Uses pathway-specific polygenic risk scores in 8,591 adolescents to link neurotransmitter genetic variation with brain morphology. Adolescent psychiatric neurobiology is relevant, without suicide or ILD.
-
-<details><summary>Abstract snippet</summary>
-
-Attention-Deficit/Hyperactivity Disorder (ADHD), Schizophrenia (SCZ), and Major Depressive Disorder (MDD) are highly heritable and have been linked to brain morphology. We investigated how genetic variation in neurotransmitter systems is associated with brain morphology using pathway-specific polygenic risk scores (PGS) in adolescence. We studied 8591 participants of European ancestry (ages 9-14 years; 13,551 brain images) from the Adolescent Brain Cognitive Development and the Generation R…
-
-</details>
-
-### [Polygenic architecture of childhood emotional and behavioral problems in East Asian youth: a multivariate genome-wide study.](https://pubmed.ncbi.nlm.nih.gov/43079627/)
-
-*Child Adolesc Psychiatry Ment Health (PubMed)* · **0.64** · 2026-08-29
-
-`GWAS` `polygenic` `child-psychopathology` `East-Asian-youth`
-
-Reports a multivariate GWAS of emotional and behavioral problems in 1,522 Taiwanese school-aged children. Pediatric psychiatric genetics is relevant, but suicide and intensive longitudinal data are absent.
+Tests test-retest reliability of machine-learning brain age gap across algorithms and MRI acquisition protocols in children and adolescents.
 
 <details><summary>Abstract snippet</summary>
 
-BACKGROUND: Emotional and behavioral problems in childhood, commonly classified as internalizing and externalizing symptoms, represent early manifestations of vulnerability to later psychiatric disorders. However, their genetic architecture remains largely characterized in European populations, with limited evidence from East Asian cohorts. METHODS: We conducted the first multivariate genome-wide association study of 1522 school-aged children from Taiwan. Using parent-reported Child Behavior…
+Brain age is a machine learning-based measure that attempts to quantify biological development and aging by predicting age from structural neuroimaging data. The difference between brain age and chronological age, a biomarker known as the brain age gap (BAG), is thought to indicate accelerated development or aging when positive and delayed when negative. The BAG has been linked to clinical outcomes and environmental factors, but its psychometric properties remain understudied in youth, and its…
 
 </details>
 
-### [Predictors of depressive symptom emergence and recurrence in youth at risk of mood disorders: Findings from the T-RAD study](https://www.sciencedirect.com/science/article/pii/S0165032726015788?dgcid=rss_sd_all)
+### [Long-term acquisition and maintenance of cognitive behavioral therapy skills through a smartphone-based intervention: A secondary analysis of the RESiLIENT trial](https://www.sciencedirect.com/science/article/pii/S0005796726002457?dgcid=rss_sd_all)
 
-*J Affective Disorders* · **0.63**
+*Behaviour Research and Therapy* · **0.62**
 
-`youth` `prospective cohort` `mood disorders` `risk prediction`
+`CBT skills` `smartphone intervention` `RESiLIENT trial` `maintenance`
 
-Predictors of depressive symptom emergence and recurrence in a youth sample at risk of mood disorders (T-RAD study), so prospective prediction in the target age group. No suicide outcome, EMA or passive sensing, or ML/dynamical-systems method is named.
+Secondary analysis of RESiLIENT trial examines long-term acquisition and maintenance of cognitive behavioral therapy skills through smartphone-based intervention.
 
 ---
