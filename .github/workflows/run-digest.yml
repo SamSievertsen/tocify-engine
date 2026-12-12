@@ -1,0 +1,145 @@
+name: tocify engine / run digest
+
+# Called by each person's "Weekly digest" workflow. All the logic lives here so a fix
+# ships to everyone at once. People pin to @v1; the maintainer's own digest runs @main
+# first as a canary, and v1 is moved forward only after that run is green.
+#
+# The digest, the commit, and the site build happen in ONE job on purpose. When they were
+# separate workflows, the site build sometimes checked out the commit from before the
+# digest was saved and published last week's digest. Sharing one workspace rules that out.
+
+on:
+  workflow_call:
+    inputs:
+      dry_run:
+        type: boolean
+        default: false
+      publish_only:
+        type: boolean
+        default: false
+      engine_ref:
+        type: string
+        default: v1
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out your repository
+        uses: actions/checkout@v5
+        with:
+          path: repo
+
+      - name: Check out the tocify engine
+        uses: actions/checkout@v5
+        with:
+          repository: SamSievertsen/tocify-engine
+          ref: ${{ inputs.engine_ref }}
+          path: engine
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+
+      - name: Install
+        run: pip install -r engine/requirements.txt
+
+      - name: Build this week's digest
+        if: ${{ !inputs.publish_only }}
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          MODEL_CHAIN: ${{ vars.MODEL_CHAIN }}
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+        run: python engine/run.py digest --repo repo ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      - name: Save digest.md to your repository
+        if: ${{ !inputs.publish_only }}
+        working-directory: repo
+        run: |
+          git config user.name "tocify-bot"
+          git config user.email "tocify-bot@users.noreply.github.com"
+          git add digest.md
+          if git diff --staged --quiet; then echo "No change to save"; exit 0; fi
+          git commit -m "Weekly digest ($(date -u +%Y-%m-%d))"
+          git push
+
+      - name: Prepare the website
+        run: python engine/run.py site --repo repo --out _sitesrc
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Build the website
+        run: quarto render _sitesrc
+
+      - name: Package the website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _sitesrc/_site
+
+  deploy:
+    needs: digest
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  notify:
+    # Opens a plain-English issue in the person's repository when anything fails, and
+    # closes it again the next time everything succeeds. GitHub's own failure emails are
+    # easy to miss, and an unnoticed failure eventually lets GitHub switch off the schedule.
+    needs: [digest, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Report the result
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DIGEST: ${{ needs.digest.result }}
+          DEPLOY: ${{ needs.deploy.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open=$(gh issue list --repo "$REPO" --label digest-failed --state open --json number --jq '.[].number' 2>/dev/null || true)
+          if [ "$DIGEST" = "success" ] && [ "$DEPLOY" = "success" ]; then
+            for n in $open; do
+              gh issue close "$n" --repo "$REPO" --comment "This week's digest ran and published successfully, so this is resolved."
+            done
+            exit 0
+          fi
+          cat > body.md <<EOF
+          Your weekly digest did not finish this time. Your website still shows the previous digest, so readers see nothing broken.
+
+          **What to do: usually nothing.** Most failures are temporary, such as a journal website or the free AI service having a bad day, and next week's run fixes itself. This notice closes on its own when a digest succeeds.
+
+          **If this happens two weeks in a row:**
+          1. Open the **Actions** tab and run **Setup check**. It lists anything that needs fixing and exactly where to click.
+          2. If Setup check is all green, share the link below with whoever set up tocify for you, or open an issue at https://github.com/SamSievertsen/tocify-engine/issues
+
+          Building the digest: \`$DIGEST\` · Publishing the site: \`$DEPLOY\`
+          Details: $RUN_URL
+          EOF
+          sed -i 's/^          //' body.md
+          gh label create digest-failed --repo "$REPO" --color B60205 --description "The weekly digest did not finish" 2>/dev/null || true
+          first=$(echo "$open" | head -n1)
+          if [ -n "$first" ]; then
+            gh issue comment "$first" --repo "$REPO" --body-file body.md
+          else
+            gh issue create --repo "$REPO" --title "This week's digest did not finish" --label digest-failed --body-file body.md
+          fi

@@ -1,207 +1,123 @@
-# tocify
+# tocify engine
 
-Pulls new papers from journal RSS feeds and PubMed every Monday, ranks them against your
-research interests with an (open) LLM, and publishes the result to GitHub Pages.
+The shared code behind everyone's weekly research digest. People do not use this
+repository directly. They copy [tocify-template](https://github.com/SamSievertsen/tocify-template),
+which holds only their settings and three short workflows that call this engine.
 
-Live digest: <https://samsievertsen.github.io/tocify/>
+**Setting up a digest?** Go to the template. Its README is the step-by-step guide.
 
-## Quick start
+---
 
-Five minutes, assuming you forked this repo.
+## How it fits together
 
-1. **Get an API key.** Sign up at <https://openrouter.ai>, then create a key at
-   <https://openrouter.ai/keys>. The free tier needs no card.
+```
+their repo (from the template)              this repo (the engine)
+  my-digest.md          settings              tocify/        the Python package
+  digest.md             latest output         run.py         command line the workflows call
+  .github/workflows/                          catalog/       feeds proven to work from GitHub
+    weekly-digest.yml ──uses──► run-digest.yml      digest, save, build site, publish, report
+    setup-check.yml   ──uses──► setup-check.yml     green/red checklist
+    draft-settings.yml──uses──► draft-settings.yml  AI drafts settings, opens a PR
+```
 
-2. **Add it as a secret.** Go to `Settings` -> `Secrets and variables` -> `Actions` ->
-   `New repository secret`. Set Name to `OPENROUTER_API_KEY`. Paste the key into Secret.
+People pin to `@v1`. Moving the `v1` tag ships a change to everyone on their next run.
+Nobody else edits code, and nobody has to merge anything.
 
-3. **Turn on Pages.** Go to `Settings` -> `Pages` -> set `Source` to `GitHub Actions`.
-   Do not pick `Deploy from a branch`. The publish workflow tries to enable this for you,
-   but set it by hand if you can.
-
-4. **Check the feeds.** Go to `Actions` -> `Validate feeds` -> `Run workflow`. Read the
-   report in the run summary. Delete anything marked `FETCH_FAIL` from `feeds.txt`, and
-   see the Feeds section below for what to do about `BLOCKED`.
-
-5. **Pick a model.** The same report ends with OpenRouter's current free models. Copy an
-   ID marked `yes` under JSON-SCHEMA. Go to `Settings` -> `Secrets and variables` ->
-   `Actions` -> `Variables` -> `New repository variable`. Set Name to `MODEL_CHAIN` and
-   Value to that ID.
-
-6. **Run it.** Go to `Actions` -> `Weekly ToC Digest` -> `Run workflow`. Tick `dry run`
-   the first time; that skips the API and proves the feeds and rendering work. Then run it
-   again without `dry run`.
-
-It then runs every Monday at 15:00 UTC, which is 08:00 PDT or 07:00 PST. GitHub cron
-ignores daylight saving.
-
-## Configuration
-
-Four text files control everything. You should not need to touch the Python code.
-
-| File | What it does |
+| Piece | What it does |
 |---|---|
-| `interests.md` | Keywords, a narrative paragraph, section definitions |
-| `prompt.txt` | Scoring rubric: what gets up- and down-weighted |
-| `feeds.txt` | RSS feeds, `Name \| URL` per line |
-| `pubmed_queries.txt` | PubMed queries, `Name \| query` per line |
+| `tocify/settings.py` | Reads `my-digest.md`. Forgiving Markdown, plain-English errors with line numbers |
+| `tocify/pipeline.py` | Fetch feeds and PubMed, dedupe, prefilter, AI triage, render `digest.md` |
+| `tocify/llm.py` | OpenRouter client, live discovery of free models, fallback across models |
+| `tocify/draft.py` | Draft my settings. The AI proposes; PubMed verifies every journal and search |
+| `tocify/check.py` | Setup check. Key, Pages, permissions, visibility, settings, sources, models |
+| `tocify/site.py` | Builds the Quarto site from settings, so no one's repo carries site files |
+| `tocify/prompt_template.txt` | The scoring rubric, with each person's sections and priorities slotted in |
+| `catalog/feeds.txt` | Feeds confirmed to work from GitHub. Draft only adds feeds from here |
+| `examples/` | The template's starter file, and Sam's settings as a full worked example |
 
-The `## narrative` paragraph in `interests.md` influences the output more than anything
-else, because it goes to the LLM verbatim on every batch. To change the focus of the digest, edit each part of that paragraph to describe the work you actually want surfaced: your populations, your designs, your methods, and what you consider rigorous. Write
-it as prose rather than as a keyword list. The `## keywords` block is a cheap pre-filter
-that decides which papers reach the model at all, so it should cover the vocabulary your
-field uses, including abbreviations and their spelled-out forms.
+---
 
-Section names, thresholds, and result caps are environment variables set in
-`.github/workflows/weekly-digest.yml`: `MIN_SCORE_SUICIDE`, `MIN_SCORE_SENSING`,
-`MIN_SCORE_METHODS`, `MIN_SCORE_ADJACENT`, and the matching `MAX_*`. Raise a threshold if
-that section gets noisy. Lower it if the section comes back empty week after week.
+## Releasing a change
 
-## What it currently tracks
+The rule: **your own digest tries every change first.** Sam's digest repo calls `@main`;
+everyone else calls `@v1`.
 
-| Section | Contents |
-|---|---|
-| Suicide & self-harm | Ideation, behavior, self-injury, crisis services, prevention and intervention trials. Pediatric and adolescent samples score higher. |
-| Intensive longitudinal & sensing | EMA/ESM, digital phenotyping, passive and wearable sensing, actigraphy, JITAI, micro-randomized trials. |
-| ML & dynamical systems methods | Prediction models, nonlinear time series, idiographic models, early warning signals, network psychometrics, calibration and external validation. Included even outside psychiatry if the method transfers. |
-| Adjacent mental health, genetics & neurobiology | Nearby psychiatry and child mental health work, plus psychiatric genetics and neurobiology: GWAS, polygenic scores, epigenetics, neuroimaging of adolescent development, biomarkers. |
+1. Push the change to `main`. The **Tests** workflow must pass (green check on the commit).
+2. In your own digest repo, run **Weekly digest**. It uses `main`. Check the site looks right.
+3. Promote it to everyone:
 
-The rubric rewards external validation, prospective designs, and robust handling of rare
-events. It penalizes cross-sectional self-report studies, single-site models sold as
-clinically actionable, editorials, and corrections.
+   ```
+   git tag -f v1
+   git push -f origin v1
+   ```
 
-Scores come from a model reading a title and an abstract. It has not read the paper. Treat
-a high score as "worth opening" and nothing more.
+**Undo a bad release** by pointing `v1` back at the last good commit:
 
-## Local use
+```
+git tag -f v1 <last-good-commit>
+git push -f origin v1
+```
+
+Breaking changes to the settings format, or to the workflow inputs the template passes, go
+to a new tag (`v2`) instead, with a note to everyone on how to switch.
+
+### Your canary setup
+
+In your own digest repo, `.github/workflows/weekly-digest.yml` differs from the template in
+two places:
+
+```yaml
+    uses: SamSievertsen/tocify-engine/.github/workflows/run-digest.yml@main
+    with:
+      engine_ref: main
+```
+
+Both must say `main`. The first picks the workflow file, the second the Python code.
+
+---
+
+## Maintaining the feed catalog
+
+Add a feed to `catalog/feeds.txt` only after it has returned papers in a real digest run
+from GitHub. Several publishers block GitHub's servers (Wiley, Taylor & Francis, Springer,
+psychiatryonline.org, journal-branded Elsevier sites). Those journals still work through
+PubMed when listed under `## Journals`. For Elsevier titles,
+`https://rss.sciencedirect.com/publication/science/{ISSN}` works where the branded site does not.
+
+---
+
+## Running it locally
 
 ```bash
 pip install -r requirements.txt
+python -m unittest discover -s tests -v          # offline tests, about 6 seconds
 
-python digest.py --dry-run             # no API calls, keyword-only scores
-python digest.py --list-free-models    # what's free on OpenRouter today
-python digest.py --limit 40            # one batch, for a cheap live test
-python validate_feeds.py               # feed health report
+python run.py validate --repo path/to/their-repo
+python run.py digest   --repo path/to/their-repo --dry-run   # keyword scores, no AI
+python run.py models                                         # free models available today
 
 export OPENROUTER_API_KEY=sk-or-v1-...
-python digest.py
-quarto preview
+python run.py digest   --repo path/to/their-repo
 ```
 
-To compare two models, set `MODEL_CHAIN` to the first, run `--limit 40`, then swap and
-repeat. Same 40 items both times, so the scores are directly comparable.
+---
 
-## How it works
+## Design notes worth keeping
 
-```
-feeds.txt ─────────┐
-                   ├─► fetch ─► dedupe ─► keyword prefilter ─► LLM triage ─► digest.md ─► Quarto ─► Pages
-pubmed_queries.txt ┘                                              ▲
-                                              interests.md + prompt.txt
-```
+- **One job builds and publishes.** Separate workflows once let the site build check out the
+  commit before the digest was saved, publishing the previous week's digest.
+- **Model discovery.** By November 2026 every pinned free model had been retired. The engine
+  now asks OpenRouter at run time which free, schema-capable models exist.
+- **Output coercion.** Without strict schema, models return bare arrays or odd wrappers. All
+  shapes are coerced, and a batch that still fails is skipped rather than ending the run.
+- **Prefilter quotas.** Each section reserves part of the papers sent to the AI. Otherwise a
+  keyword list weighted toward one topic starves the other sections.
+- **Failure issues.** A failed run opens an issue in the person's repo and closes it on the
+  next success. GitHub disables schedules on repos with no activity for 60 days, so silent
+  failures must not go unnoticed.
 
-Two sources are leveraged to influence the LLM triage, because neither is enough alone. RSS gives table-of-contents coverage of
-journals you specify. PubMed searches all of MEDLINE, survives publisher changes, and
-reaches journals whose publishers block GitHub runners. Papers arriving from both get merged on a normalized title prefix, keeping the publisher link and whichever abstract
-is longer.
+---
 
-Abstracts come from PubMed `efetch`. Publisher RSS feeds usually carry only "Publication date... Author(s)..." metadata
-in place of an abstract, so that boilerplate is stripped and the PubMed abstract fills the
-gap during the merge.
-
-The prefilter reserves a share of its budget for each section before ranking the rest by
-keyword hits. Without that, a keyword list weighted toward one topic sends almost nothing
-from the other sections to the model, and those sections come back empty.
-
-A full run is about seven API requests against a 50-per-day free allowance.
-
-Triage tries each model in `MODEL_CHAIN` in order, remembers the first that works, and
-reuses it for the remaining batches. Per model it asks for strict `json_schema` output
-first, then falls back to plain JSON. A batch that fails entirely is skipped and noted in
-the digest; only a total failure of every batch stops the run.
-
-## Optional settings
-
-| Type | Name | Purpose |
-|---|---|---|
-| Secret | `NCBI_API_KEY` | Raises PubMed rate limit from 3/s to 10/s. Free from your NCBI account |
-| Variable | `CONTACT_EMAIL` | Identifies you to NCBI E-utilities |
-| Variable | `MODEL_CHAIN` | Comma-separated model override |
-
-Secrets are encrypted. They never appear in the repo, the logs, or the published site,
-including on a public repo. Do not commit the key to a file.
-
-## Feeds break constantly
-
-Run `Validate feeds` monthly. It runs automatically on the 1st. The report uses five
-statuses:
-
-| Status | Meaning | What to do |
-|---|---|---|
-| `OK` | Parsed, has entries, recent | Nothing |
-| `STALE` | Works, nothing in 120 days | Probably discontinued. Drop it |
-| `BLOCKED`, HTTP 403 | Publisher refuses runner IPs | Delete the feed. Add `"J Abbrev"[Journal]` to `pubmed_queries.txt` |
-| `BLOCKED`, HTML challenge | Rate limiting, if other feeds on that host passed | Raise `HOST_DELAY`. Do not delete |
-| `FETCH_FAIL` | 404, DNS failure, timeout | Wrong URL or dead host. Fix or drop |
-
-Two patterns worth knowing:
-
-- ScienceDirect works from Actions. Use
-  `https://rss.sciencedirect.com/publication/science/{ISSN}` for Elsevier titles instead of
-  the journal-branded sites like thelancet.com or cell.com, which return 403.
-- nature.com rate-limits bursts. Roughly eight of its twelve feeds succeed per run and
-  which eight varies. `HOST_DELAY` controls the spacing, and a PubMed safety-net query
-  covers those journals when a feed does get dropped.
-
-## Retargeting this to your field
-
-Nothing here is specific to suicide research except the text files. If you want to fork this repo and generate a digest focused on your interests/foci:
-
-1. Rewrite `## narrative` and `## keywords` in `interests.md`.
-2. Rewrite the section definitions and the up/down-weight lists in `prompt.txt`. Keep the
-   section IDs in sync across `interests.md`, `prompt.txt`, and `SECTIONS` in `digest.py`.
-3. Update `SECTION_KEYWORDS` and `SECTION_QUOTA` in `digest.py` so the prefilter reserves
-   slots for your sections.
-4. Replace `feeds.txt` and `pubmed_queries.txt`. Run `Validate feeds` before your first
-   real run.
-5. Start with high thresholds. Broad sections make the digest unreadable and you stop
-   reading it.
-
-## Troubleshooting
-
-**`deploy` fails with 404.** Pages is not enabled. Go to `Settings` -> `Pages` -> set
-`Source` to `GitHub Actions`, then re-run.
-
-**Render fails.** Quarto renders every `.qmd` and `.md` in the project unless you list
-files explicitly. The `render:` list in `_quarto.yml` exists to stop that. Add new pages
-there.
-
-**Digest is empty or thin.** Run `Validate feeds`. Feeds sometimes fail without errors.
-
-**Triage batches fail, or the log shows `via openrouter/free`.** The models in
-`MODEL_CHAIN` are dead. OpenRouter retires free IDs regularly. Pick a new one from the end
-of the `Validate feeds` report if you see this.
-
-Pin a specific model rather than relying on `openrouter/free`. That is an auto-router that
-picks a different model per request, so scores are not comparable across batches and your
-thresholds stop meaning one thing.
-
-A model marked `no` under JSON-SCHEMA can still work, because the pipeline falls back to
-plain JSON. That path is less reliable at 40 items per batch, so prefer a `yes` model, but
-a much larger `no` model is worth testing against a `yes` one.
-
-**Node.js 20 deprecation warnings.** Cosmetic. They come from GitHub's own Pages actions
-and will go away when GitHub ships updated versions.
-
-## Credit
-
-Forked from [voytek/tocify](https://github.com/voytek/tocify) by Bradley Voytek, with
-earlier work by [Renee (Hui Xin) Ng](https://github.com/nghuixin). The original idea and
-scaffolding are theirs. This fork swaps in different interests, sources, scoring, and model
-backend.
-
-Maintained by Sam Sievertsen.
-
-## License
-
-See `LICENSE`.
+Forked from [voytek/tocify](https://github.com/voytek/tocify) by Bradley Voytek, with earlier
+work by [Renee (Hui Xin) Ng](https://github.com/nghuixin). The original idea and scaffolding
+are theirs. Maintained by Sam Sievertsen.

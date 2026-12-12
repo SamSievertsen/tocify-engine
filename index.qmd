@@ -1,5 +1,0 @@
----
-title: "Weekly Digest"
----
-
-{{< include digest.md >}}

@@ -1,0 +1,79 @@
+name: tocify engine / draft settings
+
+# Called by each person's "Draft my settings" workflow. Reads their research description
+# and journals, drafts the rest of my-digest.md, checks every journal and search against
+# PubMed, and opens a pull request for them to review. Nothing changes until they merge.
+
+on:
+  workflow_call:
+    inputs:
+      engine_ref:
+        type: string
+        default: v1
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out your repository
+        uses: actions/checkout@v5
+        with:
+          path: repo
+
+      - name: Check out the tocify engine
+        uses: actions/checkout@v5
+        with:
+          repository: SamSievertsen/tocify-engine
+          ref: ${{ inputs.engine_ref }}
+          path: engine
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+
+      - name: Install
+        run: pip install -r engine/requirements.txt
+
+      - name: Draft your settings
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          MODEL_CHAIN: ${{ vars.MODEL_CHAIN }}
+        run: python engine/run.py draft --repo repo --pr-body pr_body.md
+
+      - name: Open a pull request for you to review
+        working-directory: repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch || 'main' }}
+        run: |
+          branch="draft-settings-${{ github.run_number }}"
+          git config user.name "tocify-bot"
+          git config user.email "tocify-bot@users.noreply.github.com"
+          git switch -c "$branch"
+          git add my-digest.md
+          if git diff --staged --quiet; then
+            echo "### Nothing changed: your settings already match the draft." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -m "Draft settings from my research description"
+          git push -u origin "$branch"
+          if gh pr create --base "$BASE" --head "$branch" \
+               --title "Review your drafted digest settings" --body-file ../pr_body.md; then
+            url=$(gh pr view "$branch" --json url --jq .url)
+            echo "## Your draft is ready: [open the pull request]($url)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BASE...$branch?expand=1"
+            {
+              echo "## Your draft is ready, one more click: [create the pull request]($compare)"
+              echo ""
+              echo "GitHub did not let the workflow open it for you. To allow that next time:"
+              echo "Settings > Actions > General > tick 'Allow GitHub Actions to create and approve pull requests' > Save."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi

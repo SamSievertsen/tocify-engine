@@ -1,0 +1,82 @@
+# tocify feed catalog
+#
+# Every feed here has returned papers from GitHub's servers in a real digest run.
+# Draft my settings only ever adds feeds from this list, so nobody inherits a dead URL.
+#
+# Format:  Full name | feed URL | aliases separated by semicolons
+# Aliases are how Draft matches what people type: NLM abbreviation, common short names.
+#
+# Publishers that block GitHub's servers (Wiley, Taylor & Francis, Springer,
+# psychiatryonline.org, journal-branded Elsevier sites) are deliberately absent. Those
+# journals still work: list them under '## Journals' and they are read through PubMed.
+# For Elsevier titles, the ScienceDirect ISSN feed works where the branded site does not.
+
+# --- Digital health ---
+Journal of Medical Internet Research | https://www.jmir.org/feed/atom | J Med Internet Res; JMIR
+JMIR Mental Health | https://mental.jmir.org/feed/atom | JMIR Ment Health
+JMIR mHealth and uHealth | https://mhealth.jmir.org/feed/atom | JMIR Mhealth Uhealth
+JMIR Formative Research | https://formative.jmir.org/feed/atom | JMIR Form Res
+JMIR Public Health and Surveillance | https://publichealth.jmir.org/feed/atom | JMIR Public Health Surveill
+npj Digital Medicine | https://www.nature.com/npjdigitalmed.rss | NPJ Digit Med
+The Lancet Digital Health | https://rss.sciencedirect.com/publication/science/25897500 | Lancet Digit Health; Lancet Digital Health
+
+# --- Psychiatry and mental health ---
+Translational Psychiatry | https://www.nature.com/tp.rss | Transl Psychiatry
+Nature Mental Health | https://www.nature.com/natmentalhealth.rss | Nat Ment Health
+npj Mental Health Research | https://www.nature.com/npjmentalhealth.rss | NPJ Ment Health Res
+Molecular Psychiatry | https://www.nature.com/mp.rss | Mol Psychiatry
+Neuropsychopharmacology | https://www.nature.com/npp.rss | Neuropsychopharmacology
+JAMA Psychiatry | https://jamanetwork.com/rss/site_14/70.xml | JAMA Psychiatry
+The Lancet Psychiatry | https://rss.sciencedirect.com/publication/science/22150366 | Lancet Psychiatry
+Journal of Affective Disorders | https://rss.sciencedirect.com/publication/science/01650327 | J Affect Disord
+Psychiatry Research | https://rss.sciencedirect.com/publication/science/01651781 | Psychiatry Res
+Biological Psychiatry: Cognitive Neuroscience and Neuroimaging | https://rss.sciencedirect.com/publication/science/24519022 | Biol Psychiatry Cogn Neurosci Neuroimaging; Biol Psychiatry CNNI
+Biological Psychiatry Global Open Science | https://rss.sciencedirect.com/publication/science/26671743 | Biol Psychiatry Glob Open Sci; Biol Psychiatry GOS
+
+# --- Child and adolescent ---
+Journal of the American Academy of Child and Adolescent Psychiatry | https://rss.sciencedirect.com/publication/science/08908567 | J Am Acad Child Adolesc Psychiatry; JAACAP
+Journal of Adolescent Health | https://rss.sciencedirect.com/publication/science/1054139X | J Adolesc Health
+The Lancet Child & Adolescent Health | https://rss.sciencedirect.com/publication/science/23524642 | Lancet Child Adolesc Health
+JAMA Pediatrics | https://jamanetwork.com/rss/site_19/75.xml | JAMA Pediatr
+The Journal of Pediatrics | https://rss.sciencedirect.com/publication/science/00223476 | J Pediatr; Journal of Pediatrics
+
+# --- Neurology, neuropsychology, rehabilitation ---
+JAMA Neurology | https://jamanetwork.com/rss/site_16/72.xml | JAMA Neurol
+Pediatric Neurology | https://rss.sciencedirect.com/publication/science/08878994 | Pediatr Neurol
+European Journal of Paediatric Neurology | https://rss.sciencedirect.com/publication/science/10903798 | Eur J Paediatr Neurol; European Journal of Pediatric Neurology
+Archives of Physical Medicine and Rehabilitation | https://rss.sciencedirect.com/publication/science/00039993 | Arch Phys Med Rehabil
+Seizure | https://rss.sciencedirect.com/publication/science/10591311 | Seizure
+Clinical Neurophysiology | https://rss.sciencedirect.com/publication/science/13882457 | Clin Neurophysiol
+Developmental Cognitive Neuroscience | https://rss.sciencedirect.com/publication/science/18789293 | Dev Cogn Neurosci
+Neuroscience & Biobehavioral Reviews | https://rss.sciencedirect.com/publication/science/01497634 | Neurosci Biobehav Rev
+
+# --- Clinical psychology and methods ---
+Behaviour Research and Therapy | https://rss.sciencedirect.com/publication/science/00057967 | Behav Res Ther
+Clinical Psychological Science | https://journals.sagepub.com/action/showFeed?ui=0&mi=ehikzz&ai=2b4&jc=cpxa&type=etoc&feed=rss | Clin Psychol Sci
+Advances in Methods and Practices in Psychological Science | https://journals.sagepub.com/action/showFeed?ui=0&mi=ehikzz&ai=2b4&jc=ampa&type=etoc&feed=rss | Adv Methods Pract Psychol Sci; AMPPS
+Trends in Cognitive Sciences | https://rss.sciencedirect.com/publication/science/13646613 | Trends Cogn Sci
+Nature Reviews Psychology | https://www.nature.com/nrpsychol.rss | Nat Rev Psychol
+
+# --- Computation ---
+Nature Machine Intelligence | https://www.nature.com/natmachintell.rss | Nat Mach Intell
+Nature Computational Science | https://www.nature.com/natcomputsci.rss | Nat Comput Sci
+Patterns | https://rss.sciencedirect.com/publication/science/26663899 | Patterns (N Y)
+
+# --- General science ---
+Nature | https://www.nature.com/nature.rss | Nature
+Science | https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science | Science
+Science Advances | https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=sciadv | Sci Adv
+PNAS Psychological and Cognitive Sciences | http://www.pnas.org/rss/Psychological_and_Cognitive_Sciences.xml | Proc Natl Acad Sci U S A; PNAS
+Scientific Reports | https://www.nature.com/srep.rss | Sci Rep
+JAMA Network Open | https://jamanetwork.com/rss/site_214/187.xml | JAMA Netw Open
+Nature Human Behaviour | https://www.nature.com/nathumbehav.rss | Nat Hum Behav
+
+# --- Preprints ---
+medRxiv Psychiatry and Clinical Psychology | http://connect.medrxiv.org/medrxiv_xml.php?subject=psychiatry_and_clinical_psychology | medRxiv Psychiatry
+medRxiv Health Informatics | http://connect.medrxiv.org/medrxiv_xml.php?subject=health_informatics
+medRxiv Pediatrics | http://connect.medrxiv.org/medrxiv_xml.php?subject=pediatrics
+medRxiv Neurology | http://connect.medrxiv.org/medrxiv_xml.php?subject=neurology
+medRxiv Rehabilitation Medicine and Physical Therapy | http://connect.medrxiv.org/medrxiv_xml.php?subject=rehabilitation_medicine_and_physical_therapy | medRxiv Rehab
+medRxiv Emergency Medicine | http://connect.medrxiv.org/medrxiv_xml.php?subject=emergency_medicine
+arXiv Statistics Methodology | http://export.arxiv.org/rss/stat.ME | arXiv stat.ME
+arXiv Machine Learning | http://export.arxiv.org/rss/cs.LG | arXiv cs.LG

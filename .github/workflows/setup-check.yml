@@ -1,0 +1,48 @@
+name: tocify engine / setup check
+
+# Called by each person's "Setup check" workflow. Prints a green/red checklist of
+# everything a digest needs, with the exact place to click for anything red.
+
+on:
+  workflow_call:
+    inputs:
+      engine_ref:
+        type: string
+        default: v1
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # to prove the digest can save results (creates and deletes a test branch)
+      pages: read       # to confirm GitHub Pages is switched on
+    steps:
+      - name: Check out your repository
+        uses: actions/checkout@v5
+        with:
+          path: repo
+
+      - name: Check out the tocify engine
+        uses: actions/checkout@v5
+        with:
+          repository: SamSievertsen/tocify-engine
+          ref: ${{ inputs.engine_ref }}
+          path: engine
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+
+      - name: Install
+        run: pip install -r engine/requirements.txt
+
+      - name: Check everything
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          HOST_DELAY: "4"
+        run: python engine/run.py check --repo repo
