@@ -133,7 +133,7 @@ def verify_journal(name, abbrev, counter=None):
 
 
 def draft(st_in, client=None, counter=None, catalog=None, complete=None):
-    """Return (new Settings, report lines for the pull request)."""
+    """Return (new Settings, report lines, titles of existing sections being replaced)."""
     counter = counter or pubmed_count
     catalog = load_catalog() if catalog is None else catalog
     complete = complete or llm.complete
@@ -235,12 +235,20 @@ def draft(st_in, client=None, counter=None, catalog=None, complete=None):
     if not st.sections:
         raise RuntimeError("The AI did not return any sections. Run Draft my settings again.")
     parse(to_markdown(st))   # round-trip check: never commit a file the digest can't read
-    return st, report
+    replaced = [s.title for s in st_in.sections]
+    return st, report, replaced
 
 
-def pr_body(st, report):
+def pr_body(st, report, replaced=()):
     secs = "\n".join(f"- **{s.title}**: {s.description}" for s in st.sections)
-    return f"""Drafted from your research description. **Nothing changes until you merge this.**
+    warn = ""
+    if replaced:
+        warn = ("> **Heads up: this replaces settings you already had.** Your current sections ("
+                + ", ".join(replaced) + "), keywords, and priorities would be swapped for the "
+                "draft below. If you customized them and want to keep them, click **Close pull "
+                "request** at the bottom instead of merging. Your journals, PubMed searches, "
+                "and feeds are kept either way.\n\n")
+    return f"""{warn}Drafted from your research description. **Nothing changes until you merge this.**
 
 ### Sections proposed
 {secs}
@@ -253,7 +261,7 @@ def pr_body(st, report):
    remove keywords, anything you like. To edit, click the three dots on the file, then
    **Edit file**, then commit to this same branch.
 2. When it looks right, go back to **Conversation** and click **Merge pull request**, then
-   **Confirm merge**.
+   **Confirm merge**. If you'd rather keep what you had, click **Close pull request** instead.
 3. Open the **Actions** tab, choose **Weekly digest**, and click **Run workflow** to get your
    first digest now instead of waiting for Monday.
 """

@@ -79,10 +79,10 @@ def main():
     elif a.cmd == "draft":
         from tocify import draft
         st_in = load_or_explain(a.repo, require_complete=False)
-        st, report = draft.draft(st_in)
+        st, report, replaced = draft.draft(st_in)
         with open(os.path.join(a.repo, S.SETTINGS_FILE), "w", encoding="utf-8") as f:
             f.write(S.to_markdown(st))
-        body = draft.pr_body(st, report)
+        body = draft.pr_body(st, report, replaced)
         with open(a.pr_body, "w", encoding="utf-8") as f:
             f.write(body)
         summary("## Draft my settings\n\n" + body)

@@ -328,7 +328,8 @@ class Draft(unittest.TestCase):
     def test_everything_is_verified(self):
         counts = {'"Pediatr Neurol"[Journal]': 900, '"Brain Inj"[Journal]': 400,
                   "tbi[tiab]": 300, "child[tiab]": 90000}
-        st, report = self.run_draft(self.reply(), counts)
+        st, report, replaced = self.run_draft(self.reply(), counts)
+        self.assertEqual(replaced, [])                                    # first draft: nothing replaced
         self.assertEqual(st.journals[0], ("Pediatric Neurology", "Pediatr Neurol"))
         self.assertIn(("Journal of Imaginary Results", "Journal of Imaginary Results"), st.journals)
         self.assertTrue(any("not found in PubMed" in r for r in report))
@@ -339,10 +340,22 @@ class Draft(unittest.TestCase):
         S.parse(S.to_markdown(st))                                        # and it round-trips
 
     def test_pr_body_tells_them_what_to_do(self):
-        st, report = self.run_draft(self.reply(), {})
-        body = draft.pr_body(st, report)
+        st, report, replaced = self.run_draft(self.reply(), {})
+        body = draft.pr_body(st, report, replaced)
         self.assertIn("Merge pull request", body)
         self.assertIn("Nothing changes until you merge", body)
+        self.assertNotIn("Heads up", body)
+
+    def test_redraft_warns_before_replacing_custom_sections(self):
+        """2026-12-12: re-running Draft on curated settings proposed removing a section the
+        owner wanted to keep. The PR must say so up front."""
+        st_in = S.parse(MINIMAL)
+        st, report, replaced = draft.draft(st_in, client=object(), counter=lambda q: 100,
+                                           catalog=self.CATALOG, complete=lambda *a, **k: self.reply())
+        self.assertEqual(replaced, ["Neurotrauma", "Adjacent"])
+        body = draft.pr_body(st, report, replaced)
+        self.assertTrue(body.startswith("> **Heads up"))
+        self.assertIn("Close pull", body)
 
 
 # ---------------------------------------------------------------- site and check
