@@ -1,10 +1,10 @@
 # tocify engine
 
-The shared code behind everyone's weekly research digest. People do not use this
+The shared code behind everyone's weekly research digest. Please do not use this
 repository directly. They copy [tocify-template](https://github.com/SamSievertsen/tocify-template),
 which holds only their settings and three short workflows that call this engine.
 
-**Setting up a digest?** Go to the template. Its README is the step-by-step guide.
+**Setting up a digest?** Go to the template ^. Its README is the step-by-step guide.
 
 ---
 
@@ -33,13 +33,13 @@ Nobody else edits code, and nobody has to merge anything.
 | `tocify/site.py` | Builds the Quarto site from settings, so no one's repo carries site files |
 | `tocify/prompt_template.txt` | The scoring rubric, with each person's sections and priorities slotted in |
 | `catalog/feeds.txt` | Feeds confirmed to work from GitHub. Draft only adds feeds from here |
-| `examples/` | The template's starter file, and Sam's settings as a full worked example |
+| `examples/` | The template's starter file, and my settings as a full worked example |
 
 ---
 
 ## Releasing a change
 
-The rule: **your own digest tries every change first.** Sam's digest repo calls `@main`;
+The rule: **your own digest tries every change first.** My digest repo calls `@main`;
 everyone else calls `@v1`.
 
 1. Push the change to `main`. The **Tests** workflow must pass (green check on the commit).
@@ -61,9 +61,9 @@ git push -f origin v1
 Breaking changes to the settings format, or to the workflow inputs the template passes, go
 to a new tag (`v2`) instead, with a note to everyone on how to switch.
 
-### Your canary setup
+### The beta setup
 
-In your own digest repo, `.github/workflows/weekly-digest.yml` differs from the template in
+In the digest repo, `.github/workflows/weekly-digest.yml` differs from the template in
 two places:
 
 ```yaml
@@ -79,7 +79,7 @@ Both must say `main`. The first picks the workflow file, the second the Python c
 ## Maintaining the feed catalog
 
 Add a feed to `catalog/feeds.txt` only after it has returned papers in a real digest run
-from GitHub. Several publishers block GitHub's servers (Wiley, Taylor & Francis, Springer,
+from GitHub. Several publishers block GitHub's servers (e.g., Wiley, Taylor & Francis, Springer,
 psychiatryonline.org, journal-branded Elsevier sites). Those journals still work through
 PubMed when listed under `## Journals`. For Elsevier titles,
 `https://rss.sciencedirect.com/publication/science/{ISSN}` works where the branded site does not.
@@ -102,22 +102,21 @@ python run.py digest   --repo path/to/their-repo
 
 ---
 
-## Design notes worth keeping
+## Design notes
 
 - **One job builds and publishes.** Separate workflows once let the site build check out the
   commit before the digest was saved, publishing the previous week's digest.
-- **Model discovery.** By November 2026 every pinned free model had been retired. The engine
-  now asks OpenRouter at run time which free, schema-capable models exist.
+- **Model discovery.** By November 2026 every pinned free model from the original build had been
+  retired. The engine now asks OpenRouter at run time which free, schema-capable models exist.
 - **Output coercion.** Without strict schema, models return bare arrays or odd wrappers. All
-  shapes are coerced, and a batch that still fails is skipped rather than ending the run.
+  shapes are coerced, and a batch that still fails is skipped instead.
 - **Prefilter quotas.** Each section reserves part of the papers sent to the AI. Otherwise a
-  keyword list weighted toward one topic starves the other sections.
+  keyword list weighted toward one topic overwhelms the other sections.
 - **Failure issues.** A failed run opens an issue in the person's repo and closes it on the
-  next success. GitHub disables schedules on repos with no activity for 60 days, so silent
-  failures must not go unnoticed.
+  next success. GitHub disables schedules on repos with no activity for 60 days.
 
 ---
 
 Forked from [voytek/tocify](https://github.com/voytek/tocify) by Bradley Voytek, with earlier
 work by [Renee (Hui Xin) Ng](https://github.com/nghuixin). The original idea and scaffolding
-are theirs. Maintained by Sam Sievertsen.
+belong to them. This maintained by Sam Sievertsen.
