@@ -10,6 +10,13 @@ on:
       engine_ref:
         type: string
         default: v1
+    secrets:
+      # Declared by name because "secrets: inherit" only works when the caller and this
+      # repo have the same owner. Everyone else's repo passes these explicitly.
+      OPENROUTER_API_KEY:
+        required: false
+      NCBI_API_KEY:
+        required: false
 
 jobs:
   draft:

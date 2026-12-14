@@ -390,5 +390,15 @@ class SiteAndCheck(unittest.TestCase):
             del os.environ["TOCIFY_TEST_EMPTY"]
 
 
+    def test_reusable_workflows_declare_secrets(self):
+        # "secrets: inherit" does not cross account boundaries, so lab members' repos pass
+        # secrets by name. GitHub rejects a named secret the called workflow doesn't declare.
+        wf = os.path.join(ROOT, ".github", "workflows")
+        for name in ("run-digest.yml", "setup-check.yml", "draft-settings.yml"):
+            text = read(os.path.join(wf, name))
+            head = text.split("\njobs:")[0]
+            for secret in ("OPENROUTER_API_KEY", "NCBI_API_KEY"):
+                self.assertIn("      %s:\n        required: false" % secret, head, name)
+
 if __name__ == "__main__":
     unittest.main()
